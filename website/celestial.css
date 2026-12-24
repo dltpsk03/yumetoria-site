@@ -40,7 +40,9 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,#122e52,#3986a
   opacity:.62;animation:cloudbank 42s ease-in-out infinite alternate
 }
 .sky-drift i,.cast-particles i,.embers i{position:absolute;display:block;top:var(--y);left:var(--x);color:white}
-.sky-drift svg,.cast-particles svg{width:100%;height:100%}
+.sky-drift svg,.cast-particles svg{display:block;width:100%;height:100%}
+.cast-particles svg{max-width:48px;max-height:21px}
+.characters:not([data-actor=yume]) .cast-particles svg{display:none}
 .sky-drift i,.characters[data-actor=yume] .cast-particles i{
   width:calc(var(--s) * 2.2);height:var(--s);animation:feather var(--period) var(--delay) infinite linear;opacity:0
 }
@@ -132,6 +134,7 @@ progress::-webkit-progress-value{background:linear-gradient(90deg,#122e52,#3986a
 }
 @media(max-aspect-ratio:6/5){
   .sky-drift::before{height:18%;top:-4%;opacity:.32}
+  .cast-particles svg{max-width:32px;max-height:15px}
   .past{background-position:88% center}
   .passage::after{background:linear-gradient(transparent 3%,#070e1e88 44%,#070e1e 100%)}
   .era{justify-content:flex-end;padding:0 6vw 16svh}

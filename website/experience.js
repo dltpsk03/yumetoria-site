@@ -3,7 +3,7 @@
 // Foreground decorations use different depths from the background paintings.
 const passage=find('.passage'), historySection=find('#history');
 const storyPanel=find('.cast');
-const feather='<svg viewBox="0 0 100 34" fill="currentColor"><path d="M99 3C74 0 44 0 21 13L9 25 35 13 6 30C38 37 72 28 83 13L65 21 86 10Z"/><path fill="none" stroke="currentColor" d="M2 32 Q37 15 87 6"/></svg>';
+const feather='<svg width="30" height="11" viewBox="0 0 100 34" fill="currentColor"><path d="M99 3C74 0 44 0 21 13L9 25 35 13 6 30C38 37 72 28 83 13L65 21 86 10Z"/><path fill="none" stroke="currentColor" d="M2 32 Q37 15 87 6"/></svg>';
 function scatter(selector,count,shape=''){
   const layer=find(selector);
   for(let i=0;i<count;i++){
@@ -15,7 +15,6 @@ function scatter(selector,count,shape=''){
 }
 scatter('.sky-drift',10,feather);
 scatter('.embers',36);
-scatter('.cast-particles',22);
 const panels=[home,storyPanel,find('.world')];
 for(const panel of panels){
   panel.addEventListener('pointermove',e=>{
@@ -88,8 +87,20 @@ function refreshCast(i){
   crest.style.setProperty('--country','url("'+flagOf(tag)+'")');
   find('.cast-controls').setAttribute('aria-label','인물 선택 · '+castButtons[i].getAttribute('aria-label'));
 }
-characters.addEventListener('castchange',e=>refreshCast(e.detail));
-refreshCast(person);
+if (characters.dataset.actor) {
+  characters.addEventListener('castchange',e=>refreshCast(e.detail));
+  refreshCast(person);
+} else {
+  // Older cached site.js only updates the selected portrait.
+  const syncPortrait=()=>{
+    characters.dataset.actor=people[person][0];
+    refreshCast(person);
+  };
+  new MutationObserver(syncPortrait).observe(find('.cast-controls'),{
+    subtree:true,attributes:true,attributeFilter:['aria-pressed']
+  });
+  syncPortrait();
+}
 find('#profile-open').onclick=()=>{
   const i=person, [tag,group,ability,title,description,related,relation,painting]=profiles[i];
   const name=castButtons[i].getAttribute('aria-label');
@@ -106,16 +117,16 @@ find('#profile-open').onclick=()=>{
   };
 };
 find('#art-open').onclick=()=>openViewer(false,person,profiles.map((row,i)=>[row[7],castButtons[i].getAttribute('aria-label')]));
-const screenshots=[
+const featureShots=[
   ['play-summon','아스텔리아 · 용사 소환'],['play-map','아스텔리아 · 남방 개척청'],
-  ['play-diet','슈베리엔 · 제국의회'],['play-king','아스텔리아 · 정치와 왕실'],['play-desk','두 대륙이 놓인 책상']
+  ['play-diet','슈베리엔 · 제국의회']
 ];
-find('.feature-image').onclick=()=>openViewer(false,feature,screenshots);
+find('.feature-image').onclick=()=>openViewer(false,feature,featureShots);
 const collections=[
   gallery,
   people.map(([id],i)=>['wall-'+id,castButtons[i].getAttribute('aria-label')+' · 1920 × 1080']),
   people.map(([id],i)=>['phone-'+id,castButtons[i].getAttribute('aria-label')+' · 1080 × 1920']),
-  screenshots
+  [...featureShots,['play-king','아스텔리아 · 정치와 왕실'],['play-desk','두 대륙이 놓인 책상']]
 ];
 const tabs=all('.collections button');
 tabs.forEach((btn,i)=>btn.onclick=()=>{

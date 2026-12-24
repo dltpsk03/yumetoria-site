@@ -30,14 +30,17 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@v5
         id: pages
-      - name: Set the public link preview image
+      - name: Version styles and scripts together and set the link preview
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const path = 'website/index.html';
-          const html = fs.readFileSync(path, 'utf8');
+          const version = process.env.GITHUB_SHA.slice(0, 12);
+          const html = fs.readFileSync(path, 'utf8').replace(
+            /((?:href|src)="\.\/[^"?]+\.(?:css|js))"/g, '$1?v=' + version + '"'
+          );
           const image = new URL('assets/dawn.webp', process.env.PAGES_URL + '/');
           fs.writeFileSync(path, html.replace('content="./assets/dawn.webp"', 'content="' + image.href + '"'));
           NODE
