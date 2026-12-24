@@ -1,0 +1,120 @@
+:root:lang(ja),:root:lang(zh){word-break:normal;line-break:strict}
+:root:lang(ja){font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+:root:lang(zh){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:root:lang(en){word-break:normal}
+.language{position:relative;z-index:3;flex:none}
+.lang-toggle{
+  height:38px;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 10px;border:1px solid #bbcfe052;color:white;border-radius:20px;
+  font:700 13px "Public Sans",sans-serif;transition:background .2s,color .2s
+}
+.lang-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none}
+.lang-toggle::after{
+  content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-1.5px) rotate(45deg);margin-left:2px
+}
+.lang-toggle[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+#site-language{margin-inline:10px}
+#site-language .lang-toggle:is(:hover,[aria-expanded=true]){background:#153959;color:#ffe3ae;border-color:#e5c993}
+#entry-language{
+  position:absolute;right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))
+}
+#entry-language .lang-toggle{color:#133958;border-color:#37658b61;background:#ffffff9c}
+#entry-language .lang-toggle:is(:hover,[aria-expanded=true]){border-color:#3e7a9d;background:white}
+.lang-list{
+  position:absolute;top:calc(100% + 10px);right:0;background:#0c2239;color:#f6faff;
+  border:1px solid #bc9c67;width:min(236px,90vw);box-sizing:border-box;
+  padding:6px;box-shadow:0 12px 32px #0019364d;max-height:calc(100dvh - 90px);overflow:auto;
+  overscroll-behavior:contain;letter-spacing:normal;line-height:1.4
+}
+.lang-list button{
+  width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;text-align:left;font-size:15px;font-weight:600
+}
+.lang-list button:first-child{border-bottom:1px solid #9dbbd342}
+.lang-list button:focus-visible{outline-offset:-3px}
+.lang-list button:is(:hover,:focus-visible){background:#ffffff12}
+.lang-list button[aria-pressed=true]{color:#ffdda2;background:#25435b}
+.lang-list button[aria-pressed=true]::after{
+  content:"";width:6px;height:11px;transform:translateY(-2px) rotate(45deg);
+  border:solid currentColor;border-width:0 2px 2px 0;margin-left:9px;flex:none
+}
+.lang-list p{margin:5px 10px 6px;padding-top:9px;border-top:1px solid #9dbbd342;color:#bed3e6;font-size:12px}
+:root:lang(en) :is(nav small,.heading span){display:none}
+:root:not(:lang(ko)) :is(.role,.bio,.nation h3,.posts strong,.chronicle h2,.install h2){letter-spacing:-.018em}
+:root:not(:lang(ko)) .world p{line-height:1.65}
+:root:not(:lang(ko)) .countries button{min-width:0;overflow-wrap:anywhere}
+:root:lang(en) .profile h2{font-size:clamp(31px,3.03vw,66px);letter-spacing:-.04em}
+:root:lang(en) .world h2{font-size:clamp(34px,3.4vw,72px);letter-spacing:-.04em}
+:root:lang(en) .era h2{max-width:16em;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+:root:lang(en) .era h2 em{display:block;margin:0 0 .05em}
+:root:lang(en) .bio{line-height:1.62}
+:root:lang(en) .places{gap:1.6vw}
+:root:lang(en) .resources span:first-child{grid-column:1/-1}
+:root:lang(en) .advanced .resources span:last-child{grid-column:1/-1}
+:root:lang(en) .methods{flex-wrap:wrap}
+:root:lang(en) .methods button{flex:1}
+:root:not(:lang(ko)) .actions>*{white-space:nowrap}
+:root:lang(ja) .actions>*{font-size:clamp(13px,1.12vw,22px)}
+@media(min-width:921px) and (max-width:1400px){
+  header nav{gap:1.3vw}
+  header .brand{width:13vw}
+  header .social{gap:6px;margin:0 1vw}
+  header .guide{min-width:max(10vw,112px);font-size:15px}
+  header nav a{font-size:14px;white-space:nowrap}
+  header .lang-toggle{height:34px;padding-inline:8px}
+}
+@media(min-width:921px) and (max-width:1120px){
+  header nav{gap:1.15vw;margin-left:6px}
+  header nav a{font-size:13px}
+  header .social :is(a,button),header #music{width:30px}
+  header .guide{min-width:102px;font-size:14px;gap:5px}
+  #site-language{margin-inline:7px}
+  header .lang-toggle{height:32px;gap:4px;padding-inline:7px}
+  header .lang-toggle::after{display:none}
+}
+@media(max-width:920px){
+  #site-language{margin:0 10px 0 auto}
+  header #music{margin-left:0}
+  #site-language .lang-list{right:-68px}
+}
+@media(max-width:600px){
+  #site-language{margin-right:6px}
+  #site-language .lang-toggle{padding:0 7px;gap:4px;height:34px;font-size:12px}
+  #site-language .lang-toggle::after{display:none}
+  header .brand{width:min(31vw,130px)}
+  header .guide{min-width:94px;gap:4px}
+  header .guide svg{width:1em}
+  header #menu{width:42px}
+  #entry-language{right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top))}
+  #entry-language .lang-toggle{height:35px}
+  .gate{padding-top:54px}
+  :root:lang(en) .gate-actions button{font-size:14px}
+  :root:not(:lang(ko)) .actions>*{font-size:clamp(11px,3.38vw,15px);padding-inline:.66em;gap:.42em}
+  :root:lang(ja) .actions>*{font-size:clamp(11px,3.17vw,15px)}
+  :root:lang(en) .mod{font-size:clamp(10px,3vw,13px)}
+  :root:lang(en) .places button{font-size:clamp(12px,3.45vw,16px)}
+  :root:lang(en) .places{gap:5px}
+  :root:lang(en) .world h2{font-size:clamp(29px,8vw,36px)}
+  :root:not(:lang(ko)) .profile h2{font-size:clamp(22px,6vw,29px);margin:10px 0;line-height:1.2}
+  :root:not(:lang(ko)) .role{font-size:clamp(12px,3.5vw,16px);line-height:1.35}
+  :root:not(:lang(ko)) .bio{font-size:clamp(13px,3.65vw,16px);line-height:1.56}
+  :root:not(:lang(ko)) .countries button{font-size:11px}
+  :root:lang(ja) .regions button{padding-inline:10px}
+  :root:lang(en) .collections button{font-size:13px}
+  :root:lang(en) .era p{font-size:14px;line-height:1.65}
+  :root:not(:lang(ko)) .chapter-link{font-size:15px}
+}
+@media(max-width:360px){
+  header .brand{width:27vw}
+  header .guide{min-width:82px;font-size:13px}
+  header #menu{width:38px}
+  #site-language .lang-list{right:-92px}
+  :root:not(:lang(ko)) .chart-note{max-width:40%;text-align:right}
+}
+@media(max-height:570px) and (orientation:landscape){
+  #entry-language{right:10px;top:8px}
+  #entry-language .lang-toggle{height:30px}
+  :root:lang(en) .era h2 em{display:inline;font-size:1.7em}
+  :root:not(:lang(ko)) .era p{font-size:14px;line-height:1.4}
+}

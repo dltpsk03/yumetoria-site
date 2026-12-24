@@ -27,7 +27,7 @@ function onSwipe(target, move) {
 function setMenu(open) {
   header.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',open);
-  menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  menu.setAttribute('aria-label', t(open ? '메뉴 닫기' : '메뉴 열기'));
   if (open) nav[0].focus({preventScroll:true});
 }
 menu.onclick = () => setMenu(!header.classList.contains('open'));
@@ -41,7 +41,7 @@ header.addEventListener('focusout',e => {
 find('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.href);
-    find('.toast').textContent = '페이지 주소를 복사했습니다.';
+    find('.toast').textContent = t('페이지 주소를 복사했습니다.');
     setTimeout(() => find('.toast').textContent = '',2200);
   } catch {
     const box = find('#linkbox');
@@ -92,14 +92,18 @@ const locations = [
 const placeButtons = all('.places button');
 const worldImages = all('.backdrop');
 let place = 0;
+function writePlace() {
+  const [, ...copy] = locations[place];
+  all('.world-copy > *').forEach((node,i) => node.textContent = t(copy[i]));
+}
+writePlace();
 function setPlace(index) {
   if (place === index) return;
   const direction = Math.sign(index-place);
   place = index;
-  const [, ...copy] = locations[place];
   press(placeButtons,place);
   revealScene(worldImages,place,direction);
-  all('.world-copy > *').forEach((node,i) => node.textContent = copy[i]);
+  writePlace();
   cascade(all('.world-copy > *'),direction);
 }
 placeButtons.forEach((b,i) => b.onclick = () => goToScene(worldTrack,i));
@@ -184,23 +188,27 @@ function changeCast(previous,next,dir) {
   });
 }
 let person = -1;
+function writePerson(i) {
+  const [,english,role,line,bio] = people[i];
+  const name = castButtons[i].getAttribute('aria-label');
+  find('.role').textContent = name + '  /  ' + t(role);
+  find('.profile h2').replaceChildren(...t(line).split('\n').map((part,index) => {
+    const span = document.createElement('span');
+    span.textContent = (index && /^(ko|en)$/.test(document.documentElement.lang) ? ' ' : '') + part;
+    return span;
+  }));
+  find('.bio').textContent = t(bio);
+  find('.signature').textContent = name;
+  find('.signature').dataset.name = english;
+  find('.cast-controls').setAttribute('aria-label',t('인물 선택')+' · '+name);
+}
 function setPerson(i,direction=Math.sign(i-person)) {
   if (i === person) return;
   const previous = person;
   person = i;
-  const [,english,role,line,bio,color] = people[i];
-  const name = castButtons[i].getAttribute('aria-label');
   press(castButtons,i);
-  characters.style.setProperty('--accent', color);
-  find('.role').textContent = name + '  /  ' + role;
-  find('.profile h2').replaceChildren(...line.split('\n').map((part,index) => {
-    const span = document.createElement('span');
-    span.textContent = (index ? ' ' : '') + part;
-    return span;
-  }));
-  find('.bio').textContent = bio;
-  find('.signature').textContent = name;
-  find('.signature').dataset.name = english;
+  characters.style.setProperty('--accent', people[i][5]);
+  writePerson(i);
   characters.dataset.actor = people[i][0];
   characters.dispatchEvent(new CustomEvent('castchange',{detail:i}));
   changeCast(previous,i,direction);
@@ -362,12 +370,12 @@ let slides = gallery, frame = 0, timer;
 function pause() {
   clearTimeout(timer);
   timer = null;
-  playback.setAttribute('aria-label','재생');
+  playback.setAttribute('aria-label',t('재생'));
   find('use',playback).setAttribute('href','#play');
 }
 function play() {
   pause();
-  playback.setAttribute('aria-label','일시 정지');
+  playback.setAttribute('aria-label',t('일시 정지'));
   find('use',playback).setAttribute('href','#pause');
   timer = setTimeout(() => {
     if (frame < slides.length - 1) showFrame(frame+1);
@@ -378,10 +386,10 @@ function showFrame(index) {
   frame = wrap(index,slides.length);
   const [key,text] = slides[frame];
   still.src = asset(key);
-  still.alt = gallery.find(([k]) => key === k)?.[1] || text;
+  still.alt = t(gallery.find(([k]) => key === k)?.[1] || text);
   save.href = still.src;
   save.download = 'Yumetoria-' + key + '.webp';
-  find('.caption').textContent = text;
+  find('.caption').textContent = t(text);
   find('.count').textContent = (frame+1) + ' / ' + slides.length;
   if (!reduced.matches) still.animate([{opacity:.3},{opacity:1}],{duration:400});
   if (timer) play();
@@ -390,7 +398,7 @@ function openViewer(story,index,collection=gallery) {
   pause();
   slides = story ? prologue : collection;
   viewer.classList.toggle('story',story);
-  viewer.setAttribute('aria-label',story ? '프롤로그' : '갤러리');
+  viewer.setAttribute('aria-label',t(story ? '프롤로그' : '갤러리'));
   playback.hidden = !story;
   save.hidden = story;
   viewer.showModal();
@@ -407,13 +415,24 @@ function paintCollection(items) {
   img.loading = 'lazy';
   img.src = asset(key);
   const caption = document.createElement('span');
-  caption.textContent = title;
+  caption.textContent = t(title);
   b.append(img,caption);
     b.onclick = () => openViewer(false,i,items);
     grid.append(b);
   });
 }
 paintCollection(gallery);
+language.onChange(() => {
+  writePlace();
+  writePerson(person);
+  menu.setAttribute('aria-label',t(header.classList.contains('open') ? '메뉴 닫기' : '메뉴 열기'));
+  if (viewer.open) {
+    viewer.setAttribute('aria-label',t(slides === prologue ? '프롤로그' : '갤러리'));
+    playback.setAttribute('aria-label',t(timer ? '일시 정지' : '재생'));
+    showFrame(frame);
+  }
+  alignTracks();
+});
 all('[data-watch]').forEach(b => b.onclick = () => openViewer(true,0));
 all('[data-move]').forEach(b => b.onclick = () => showFrame(frame+Number(b.dataset.move)));
 onSwipe(viewer,d => showFrame(frame+d));

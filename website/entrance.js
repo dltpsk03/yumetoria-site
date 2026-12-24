@@ -11,7 +11,7 @@
   function markSound() {
     const on = !audio.paused;
     music.setAttribute('aria-pressed',on);
-    music.title = on ? '배경음악 끄기' : '배경음악 켜기';
+    music.title = t(on ? '배경음악 끄기' : '배경음악 켜기');
     music.setAttribute('aria-label',music.title);
   }
   function startMusic() {
@@ -19,7 +19,7 @@
       markSound();
       if (error.name === 'AbortError') return;
       const toast = document.querySelector('.toast');
-      toast.textContent = '배경음악을 재생할 수 없습니다.';
+      toast.textContent = t('배경음악을 재생할 수 없습니다.');
       setTimeout(() => toast.textContent = '',3500);
     });
   }
@@ -30,6 +30,7 @@
   };
   audio.addEventListener('play',markSound);
   audio.addEventListener('pause',markSound);
+  language.onChange(markSound);
 
   // Direct links and return visits within this tab go straight to the page.
   if (location.hash || !gate.showModal) return;

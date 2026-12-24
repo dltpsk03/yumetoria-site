@@ -22,6 +22,11 @@
   <link rel="stylesheet" href="./celestial.css">
   <link rel="stylesheet" href="./atlas.css">
   <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="./i18n/language.css">
+  <script defer src="./i18n/interface.js"></script>
+  <script defer src="./i18n/story.js"></script>
+  <script defer src="./i18n/records.js"></script>
+  <script defer src="./i18n/language.js"></script>
   <script defer src="./entrance.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./borders.js"></script>
@@ -47,6 +52,7 @@
     <source src="./assets/pav_yumetoria_main_theme.mp3" type="audio/mpeg">
   </audio>
   <dialog id="welcome" aria-labelledby="greeting">
+    <div class="language" id="entry-language"></div>
     <div class="orbit" aria-hidden="true"><div class="dial"></div></div>
     <div class="gate">
       <img class="gate-logo" src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아">
@@ -75,6 +81,7 @@
       <a href="#news"><small>NEWS</small>소식</a>
       <a href="#gallery"><small>MEDIA</small>미디어</a>
     </nav>
+    <div class="language" id="site-language"></div>
     <button id="music" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
       <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
@@ -97,7 +104,7 @@
       <div class="sparkles" aria-hidden="true"></div>
       <div class="hero-text">
         <h1><img src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아"></h1>
-        <p>마왕이 깨어나기까지, 앞으로 <strong>20년</strong></p>
+        <p data-rich>마왕이 깨어나기까지, 앞으로 <strong>20년</strong></p>
         <div class="actions">
           <a class="steam ts-button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam 창작마당<svg class="out"><use href="#out"/></svg></a>
           <button class="watch" data-watch><span><svg><use href="#play"/></svg></span>프롤로그</button>
@@ -118,9 +125,9 @@
       <div class="passage">
         <div class="past"></div><div class="future"></div>
         <div class="embers" aria-hidden="true"></div>
-        <div class="era before"><span>성력 1256년</span><h2>마왕이 쓰러진 지 <em>80</em>년</h2>
+        <div class="era before"><span>성력 1256년</span><h2 data-rich>마왕이 쓰러진 지 <em>80</em>년</h2>
           <p>밀레노바의 성문 앞에서 전쟁이 끝났다.<br>전장을 떠난 용사는 폐허 위에 나라를 세웠다.</p></div>
-        <div class="era after"><span>성력 1336년</span><h2>마왕의 귀환까지 <em>20</em>년</h2>
+        <div class="era after"><span>성력 1336년</span><h2 data-rich>마왕의 귀환까지 <em>20</em>년</h2>
           <p>군대가 지나간 자리에 기찻길이 놓이고,<br>왕궁 깊은 곳에서 다시 소환진이 빛난다.</p></div>
         <a href="#chronicle" class="chapter-link">두 번째 용사 <svg><use href="#next"/></svg></a>
       </div>
@@ -295,12 +302,12 @@
       <div class="wrap">
         <div class="install">
           <img src="./assets/thumbnail.webp" alt="" width="88" height="88" loading="lazy">
-          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.1.2 &nbsp; · &nbsp; Victoria 3 본편 필요</p></div>
+          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.1.2 · Victoria 3 본편 필요</p></div>
         </div>
         <ol>
-          <li>Steam 창작마당에서 유메토리아를 <strong>구독</strong>하세요.</li>
-          <li>Victoria 3 런처에서 새 플레이 세트를 만들고 <strong>유메토리아만</strong> 켜세요.</li>
-          <li>언어를 <strong>한국어</strong>로 설정하고 새 게임을 시작하세요.</li>
+          <li data-rich>Steam 창작마당에서 유메토리아를 <strong>구독</strong>하세요.</li>
+          <li data-rich>Victoria 3 런처에서 새 플레이 세트를 만들고 <strong>유메토리아만</strong> 켜세요.</li>
+          <li>원하는 언어를 선택하고 새 게임을 시작하세요.</li>
         </ol>
         <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam 창작마당<svg class="out"><use href="#out"/></svg></a>
       </div>
@@ -311,7 +318,7 @@
         <div>
           <details><summary>어떤 버전에서 플레이할 수 있나요?</summary><p>Victoria 3 1.15 버전용입니다. 개발 기준은 1.15.3이며 추가 DLC 없이 시작할 수 있습니다.</p></details>
           <details><summary>처음이라면 어느 나라가 좋을까요?</summary><p>용사를 키우고 남부를 재건하고 싶다면 아스텔리아 왕국을, 제후들과 협상하며 제국을 다스리고 싶다면 슈베리엔 대공국을 추천합니다.</p></details>
-          <details><summary>오류를 발견했어요. 어디로 알려야 하나요?</summary><p><a href="https://discord.com/invite/v7UrUHBzZe" target="_blank" rel="noopener">공식 디스코드</a>에 플레이한 나라와 게임 속 날짜, 오류가 발생하기 직전에 한 일을 알려주세요.</p></details>
+          <details><summary>오류를 발견했어요. 어디로 알려야 하나요?</summary><p data-rich><a href="https://discord.com/invite/v7UrUHBzZe" target="_blank" rel="noopener">공식 디스코드</a>에 플레이한 나라와 게임 속 날짜, 오류가 발생하기 직전에 한 일을 알려주세요.</p></details>
         </div>
       </div>
     </section>

@@ -31,6 +31,8 @@ const atlas = (() => {
   const sea=find('.sea'), map=find('.cartography'), pins=find('.pins'), paper=find('.gazette');
   const regions=all('.regions button'), zoomers=all('[data-zoom]');
   const dots=[], flags=[], paths=[];
+  const shortNames = {AST:'아스텔리아',ILL:'일루미나티아',HLY:'델라',SCH:'슈베리엔',
+    DEM:'마왕령',SEJ:'세진',KAM:'카미나리',BAN:'반딧'};
   let selected=0, region='west', x=1632, y=414, zoom=1, drag;
   const limit=(v,a,b)=>Math.min(b,Math.max(a,v));
   const minZoom=()=>Math.min(sea.clientWidth/2080,sea.clientHeight/946);
@@ -63,13 +65,13 @@ const atlas = (() => {
     press(dots,i);press(flags,i);
     paths.forEach((p,n)=>p.classList.toggle('marked',n===i));
     find('.flag',paper).src=flagOf(tag);
-    find('.flag',paper).alt=name+' 국기';
+    find('.flag',paper).alt=t('{name} 국기').replace('{name}',t(name));
     find('.sovereign',paper).src=asset(image);
-    find('.difficulty',paper).textContent=(i<5?'베라스':'아샤문드')+'   /   '+level;
-    find('h3',paper).textContent=name;
-    find('.leader',paper).textContent=ruler;
-    find('.conflict',paper).textContent=intro;
-    find('.mandate',paper).textContent=task;
+    find('.difficulty',paper).textContent=t(i<5?'베라스':'아샤문드')+'   /   '+t(level);
+    find('h3',paper).textContent=t(name);
+    find('.leader',paper).textContent=t(ruler);
+    find('.conflict',paper).textContent=t(intro);
+    find('.mandate',paper).textContent=t(task);
     cascade(all('.sovereign,.nation-copy',paper),1);
     if(center)focus(i);
   }
@@ -89,11 +91,17 @@ const atlas = (() => {
     find('svg',map).append(path);
     paths.push(path);
     const pin=document.createElement('button'),flag=document.createElement('button');
-    pin.title=name;
-    pin.setAttribute('aria-label',name+' 확대');
-    pin.innerHTML='<span>'+name+'</span>';
-    flag.innerHTML='<img src="'+flagOf(tag)+'" alt=""><span>'+name.split(' ')[0]+'</span>';
-    flag.setAttribute('aria-label',name);
+    pin.innerHTML='<span></span>';
+    flag.innerHTML='<img src="'+flagOf(tag)+'" alt=""><span></span>';
+    function label() {
+      pin.title=t(name);
+      pin.setAttribute('aria-label',t('{name} 확대').replace('{name}',t(name)));
+      find('span',pin).textContent=t(name);
+      find('span',flag).textContent=t(shortNames[tag]);
+      flag.setAttribute('aria-label',t(name));
+    }
+    label();
+    language.onChange(label);
     pin.onclick=flag.onclick=()=>select(i);
     pins.append(pin);dots.push(pin);
     find('.countries').append(flag);flags.push(flag);
@@ -130,5 +138,6 @@ const atlas = (() => {
   }
   new ResizeObserver(fit).observe(sea);
   select(0,false);fit();
+  language.onChange(()=>select(selected,false));
   return {select};
 })();

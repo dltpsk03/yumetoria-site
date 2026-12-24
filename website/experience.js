@@ -85,7 +85,6 @@ function refreshCast(i){
   scatter('.cast-particles',i===2?24:15,i===0?feather:'');
   const crest=find('.cast-more');
   crest.style.setProperty('--country','url("'+flagOf(tag)+'")');
-  find('.cast-controls').setAttribute('aria-label','인물 선택 · '+castButtons[i].getAttribute('aria-label'));
 }
 if (characters.dataset.actor) {
   characters.addEventListener('castchange',e=>refreshCast(e.detail));
@@ -105,10 +104,10 @@ find('#profile-open').onclick=()=>{
   const i=person, [tag,group,ability,title,description,related,relation,painting]=profiles[i];
   const name=castButtons[i].getAttribute('aria-label');
   displayRecord(`<img class="record-art" src="${asset(painting)}" alt="">
-    <article><div class="affiliation"><img src="${flagOf(tag)}" alt="">${people[i][2]}</div>
-    <h2 id="record-title">${name}</h2><p class="origin">${group}　·　${ability}</p>
-    <h3>${title}</h3><p>${description}</p><h3>인연　${related}</h3><p>${relation}</p>
-    <button class="find-realm">지도에서 국가 보기 <svg><use href="#next"/></svg></button></article>`,'dossier');
+    <article><div class="affiliation"><img src="${flagOf(tag)}" alt="">${t(people[i][2])}</div>
+    <h2 id="record-title">${name}</h2><p class="origin">${t(group)}　·　${t(ability)}</p>
+    <h3>${t(title)}</h3><p>${t(description)}</p><h3>${t('인연')}　${t(related)}</h3><p>${t(relation)}</p>
+    <button class="find-realm">${t('지도에서 국가 보기')} <svg><use href="#next"/></svg></button></article>`,'dossier');
   find('.find-realm',record).onclick=()=>{
     record.close();
     atlas.select(realms.findIndex(row=>row[0]===tag));
@@ -122,17 +121,17 @@ const featureShots=[
   ['play-diet','슈베리엔 · 제국의회']
 ];
 find('.feature-image').onclick=()=>openViewer(false,feature,featureShots);
-const collections=[
-  gallery,
-  people.map(([id],i)=>['wall-'+id,castButtons[i].getAttribute('aria-label')+' · 1920 × 1080']),
-  people.map(([id],i)=>['phone-'+id,castButtons[i].getAttribute('aria-label')+' · 1080 × 1920']),
-  [...featureShots,['play-king','아스텔리아 · 정치와 왕실'],['play-desk','두 대륙이 놓인 책상']]
-];
+function collection(index) {
+  if(index===0)return gallery;
+  if(index===3)return [...featureShots,['play-king','아스텔리아 · 정치와 왕실'],['play-desk','두 대륙이 놓인 책상']];
+  const [prefix,size]=index===1?['wall-','1920 × 1080']:['phone-','1080 × 1920'];
+  return people.map(([id],i)=>[prefix+id,castButtons[i].getAttribute('aria-label')+' · '+size]);
+}
 const tabs=all('.collections button');
 tabs.forEach((btn,i)=>btn.onclick=()=>{
   press(tabs,i);
   find('.prints').dataset.mode=i;
-  paintCollection(collections[i]);
+  paintCollection(collection(i));
 });
 const articles=[
   ['2026.12.24','개발 소식','두 대륙의 국경을 한눈에','play-desk',
@@ -158,14 +157,18 @@ const loadNews=new IntersectionObserver(entries=>{
 loadNews.observe(cover);
 articles.forEach(([date,kind,title,image,...content],i)=>{
   const row=document.createElement('button');
-  row.innerHTML=`<span>${kind}　<time>${date}</time></span><strong>${title}</strong><svg><use href="#next"/></svg>`;
+  const label=()=>{
+    row.innerHTML=`<span>${t(kind)}　<time>${date}</time></span><strong>${t(title)}</strong><svg><use href="#next"/></svg>`;
+  };
+  label();
+  language.onChange(label);
   row.onmouseenter=row.onfocus=()=>showCover(i);
   row.onclick=()=>{
     displayRecord(`<img class="record-art" src="${asset(image)}" alt="">
-      <article><div class="affiliation">${kind}　${date}</div>
-      <h2 id="record-title">${title}</h2>
-      ${content.slice(0,-2).map(p=>'<p>'+p+'</p>').join('')}
-      <a class="find-realm" href="${content.at(-2)}">${content.at(-1)} <svg><use href="#next"/></svg></a></article>`,'article');
+      <article><div class="affiliation">${t(kind)}　${date}</div>
+      <h2 id="record-title">${t(title)}</h2>
+      ${content.slice(0,-2).map(p=>'<p>'+t(p)+'</p>').join('')}
+      <a class="find-realm" href="${content.at(-2)}">${t(content.at(-1))} <svg><use href="#next"/></svg></a></article>`,'article');
     find('a',record).onclick=()=>record.close();
   };
   find('.posts').append(row);
@@ -177,7 +180,7 @@ function recipe(i){
   const materials=i===0?['마석 24','강철 10','유리 10']:['고위마석 14','마력 15','강철 14','유리 10'];
   find('.resources div').replaceChildren(...materials.map(name=>{
     const item=document.createElement('span');
-    item.textContent=name;
+    item.textContent=t(name);
     return item;
   }));
   find('.output strong').textContent=i===0?'75':'100';
@@ -186,3 +189,7 @@ function recipe(i){
 }
 methods.forEach((b,i)=>b.onclick=()=>recipe(i));
 recipe(0);
+language.onChange(()=>{
+  paintCollection(collection(tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+  recipe(methods.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+});
