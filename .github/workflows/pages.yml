@@ -1,0 +1,48 @@
+name: Publish Yumetoria website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: website
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Set the public link preview image
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = 'website/index.html';
+          const html = fs.readFileSync(path, 'utf8');
+          const image = new URL('assets/dawn.webp', process.env.PAGES_URL + '/');
+          fs.writeFileSync(path, html.replace('content="./assets/dawn.webp"', 'content="' + image.href + '"'));
+          NODE
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website
+      - uses: actions/deploy-pages@v4
+        id: deployment

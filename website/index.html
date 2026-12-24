@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>유메토리아 | Yumetoria · Victoria 3</title>
+  <meta name="description" content="마왕이 깨어나기까지 남은 시간은 20년. 성력 1336년, 사사키 유메와 함께하는 Victoria 3 판타지 토탈 컨버전 모드 유메토리아를 만나보세요.">
+  <meta name="theme-color" content="#f7fbff">
+  <meta property="og:title" content="유메토리아 | Yumetoria">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="성력 1336년, 마왕이 깨어나기까지 앞으로 20년. Victoria 3 판타지 토탈 컨버전 모드">
+  <meta property="og:image" content="./assets/dawn.webp">
+  <link rel="icon" href="./assets/thumbnail.webp">
+  <link rel="preload" as="image" href="./assets/dawn.webp">
+  <link rel="preload" as="image" href="./assets/runners.webp">
+  <link rel="preload" as="font" href="./fonts/pretendard-Bold.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/font.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./entrance.css">
+  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./cast.css">
+  <script defer src="./entrance.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C13.8 9.2 14.8 10.2 24 12 14.8 13.8 13.8 14.8 12 24 10.2 14.8 9.2 13.8 0 12 9.2 10.2 10.2 9.2 12 0"/></symbol>
+    <symbol id="steam" viewBox="0 0 32 32"><path d="M1 16.8a15 15 0 1 1 1 4.7l5.9 2.4a4.4 4.4 0 0 0 8.6-1.2l4.7-3.4a6.2 6.2 0 1 0-6.4-6.5l-3.4 4.9c-.9 0-1.8.4-2.6 1L1 16.1Z"/><path d="M8.7 21.4l2.3 1a2.1 2.1 0 1 0 1.6-3.9l-2.3-1a3.7 3.7 0 1 1-1.6 3.9" transform="translate(.4 1.4)"/><circle cx="21" cy="13" r="4.1" fill="none" stroke="currentColor"/><circle cx="21" cy="13" r="2.9"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4.4 9.3 3l.6 1.3a18 18 0 0 1 4.2 0l.6-1.3L19 4.4c2.1 3.2 3.6 7.5 3.5 12.7a16 16 0 0 1-5.6 2.9l-1.2-1.9 1.9-.9-.5-.4a13.6 13.6 0 0 1-10.2 0l-.5.4 1.9.9L7.1 20a16 16 0 0 1-5.6-2.9C1.4 11.9 2.9 7.6 5 4.4ZM8.5 14.7a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Zm7 0a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Z"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 12 12-7M6 12l12 7"/><circle cx="6" cy="12" r="3.5"/><circle cx="18" cy="5" r="3.5"/><circle cx="18" cy="19" r="3.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.6c0-1 .8-1.5 1.7-1l12 7.4c.9.5.9 1.5 0 2l-12 7.4c-.9.5-1.7 0-1.7-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+  <audio id="theme" preload="none" loop>
+    <source src="./assets/pav_yumetoria_main_theme.ogg" type="audio/ogg; codecs=vorbis">
+    <source src="./assets/pav_yumetoria_main_theme.mp3" type="audio/mpeg">
+  </audio>
+  <dialog id="welcome" aria-labelledby="greeting">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="gate">
+      <img class="gate-logo" src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아">
+      <div class="route">
+        <img class="runners" src="./assets/runners.webp" width="520" height="347" alt="나란히 달려가는 리아와 유메">
+        <progress aria-label="첫 화면 로딩" max="100" value="0"></progress>
+        <div class="loading-status"><span>LOADING</span><output>0%</output></div>
+      </div>
+      <h2 id="greeting">배경음악을 켜고 입장할까요?</h2>
+      <div class="gate-actions">
+        <button id="withMusic" autofocus><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>음악 켜고 입장</button>
+        <button id="silent">소리 없이 입장</button>
+      </div>
+    </div>
+  </dialog>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header>
+    <a class="brand" href="#home" aria-label="유메토리아 홈"><img src="./assets/pav_yumetoria_logo.png" alt="Yumetoria"></a>
+    <nav id="nav" aria-label="주요 메뉴">
+      <a href="#home" aria-current="location"><small>HOME</small>홈</a>
+      <a href="#world"><small>WORLD</small>세계관</a>
+      <a href="#characters"><small>CHARACTERS</small>캐릭터</a>
+      <a href="#game"><small>GAMEPLAY</small>게임 소개</a>
+      <a href="#gallery"><small>GALLERY</small>갤러리</a>
+    </nav>
+    <button id="music" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <div class="social">
+      <a href="https://jwiki.kr/wiki/index.php/유메토리아" target="_blank" rel="noopener" aria-label="유메토리아 위키" title="유메토리아 위키"><svg><use href="#book"/></svg></a>
+      <a href="https://discord.com/invite/v7UrUHBzZe" target="_blank" rel="noopener" aria-label="공식 디스코드" title="공식 디스코드"><svg><use href="#discord"/></svg></a>
+      <button id="copy" aria-label="페이지 주소 복사" title="페이지 주소 복사"><svg><use href="#share"/></svg></button>
+    </div>
+    <a href="#guide" class="guide"><svg><use href="#download"/></svg>설치 안내</a>
+    <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  </header>
+  <main id="main">
+    <section id="home" class="home" aria-label="유메토리아">
+      <div class="skies">
+        <img src="./assets/dawn.webp" alt="맑은 아침, 항구도시의 다리를 함께 달리는 유메와 리아" fetchpriority="high">
+        <img data-src="./assets/summon.webp" alt="소환진에서 빛에 둘러싸인 유메">
+        <img data-src="./assets/diet.webp" alt="제국의회에 선 빌헬미나 3세">
+      </div>
+      <div class="sparkles" aria-hidden="true"></div>
+      <div class="hero-text">
+        <h1><img src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아"></h1>
+        <p>마왕이 깨어나기까지, 앞으로 <strong>20년</strong></p>
+        <div class="actions">
+          <a class="steam ts-button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam 창작마당<svg class="out"><use href="#out"/></svg></a>
+          <button class="watch" data-watch><span><svg><use href="#play"/></svg></span>프롤로그</button>
+        </div>
+      </div>
+      <div class="scenes" role="group" aria-label="메인 일러스트">
+        <button data-step="-1" aria-label="이전 일러스트"><svg class="back"><use href="#next"/></svg></button>
+        <button data-scene="0" aria-label="항구의 아침" aria-pressed="true"></button>
+        <button data-scene="1" aria-label="용사 소환" aria-pressed="false"></button>
+        <button data-scene="2" aria-label="제국의회" aria-pressed="false"></button>
+        <button data-step="1" aria-label="다음 일러스트"><svg><use href="#next"/></svg></button>
+      </div>
+      <a class="scroll" href="#world">SCROLL<svg><use href="#next"/></svg></a>
+      <p class="mod">유메토리아 <i></i> Victoria 3 토탈 컨버전 모드</p>
+    </section>
+
+    <section id="world" aria-labelledby="world-title">
+    <div class="world stage">
+      <div class="landscapes" aria-hidden="true">
+        <img class="backdrop current" src="./assets/west.webp" alt="" loading="lazy">
+        <img class="backdrop" src="./assets/east.webp" alt="" loading="lazy">
+        <img class="backdrop" src="./assets/tower.webp" alt="" loading="lazy">
+        <img class="backdrop" src="./assets/throne.webp" alt="" loading="lazy">
+      </div>
+      <div class="world-inner">
+        <div class="chapter"><svg><use href="#star"/></svg>성력 1336년</div>
+        <div class="world-copy" aria-live="polite">
+          <h2 id="world-title">서방 베라스</h2>
+          <p>마왕이 쓰러진 지 여든 해. 선대 용사가 세운 아스텔리아 왕국의 남쪽에는 아직도 마왕군이 불태운 땅이 남아 있다.</p>
+          <p>마왕의 귀환을 스무 해 앞둔 오늘, 소환진에서 눈을 뜬 소녀가 조심스레 제 이름을 댄다. 사사키 유메.</p>
+        </div>
+        <div class="places" role="group" aria-label="세계관 장소 선택">
+          <button aria-pressed="true">베라스</button><button aria-pressed="false">아샤문드</button><button aria-pressed="false">마탑</button><button aria-pressed="false">마왕령</button>
+        </div>
+      </div>
+      <button class="explore" data-watch><svg><use href="#play"/></svg>프롤로그 보기</button>
+    </div>
+    </section>
+
+    <section id="chronicle" class="chronicle" aria-labelledby="chronicle-title">
+      <div class="summoning" aria-hidden="true">
+        <img src="./assets/summon.webp" loading="lazy" alt="">
+        <div class="epoch"><span>13</span><span>36</span></div>
+      </div>
+      <div class="wrap">
+        <h2 id="chronicle-title"><svg aria-hidden="true"><use href="#star"/></svg>성력 연표<svg aria-hidden="true"><use href="#star"/></svg></h2>
+        <ol>
+          <li><time>1256</time><b>마왕의 패배</b><p>선대 용사가 마왕을 쓰러뜨리고 제2차 밀레노바 공방전이 끝난다.</p></li>
+          <li><time>1257</time><b>아스텔리아 건국</b><p>흩어졌던 사람들이 용사 곁에 모여든다. 용사는 새 왕국의 초대 국왕이 된다.</p></li>
+          <li><time>1258</time><b>전후의 약속</b><p>마왕령과 아스텔리아가 중앙대륙 영구강화 및 재건협력 조약을 맺는다.</p></li>
+          <li><time>1336</time><b>두 번째 용사</b><p>사사키 유메가 소환된다. 마왕의 귀환을 앞두고 각국이 다시 움직인다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="characters" class="characters" aria-label="캐릭터">
+      <div class="cast stage">
+        <div class="cast-art" aria-hidden="true">
+          <div class="cast-scenery"></div>
+          <div class="cast-streak"></div>
+          <div class="cast-actors"></div>
+        </div>
+        <div class="profile" aria-live="polite">
+          <p class="role"></p>
+          <h2></h2>
+          <p class="bio"></p>
+        </div>
+        <div class="cast-controls" role="group" aria-label="인물 선택">
+          <button aria-label="이전 인물" data-direction="-1"><svg class="back"><use href="#next"/></svg></button>
+          <button aria-label="사사키 유메" aria-pressed="true"><img src="./assets/yume.webp" alt="" loading="lazy"></button>
+          <button aria-label="리아 폰 아스트라" aria-pressed="false"><img src="./assets/ria.webp" alt="" loading="lazy"></button>
+          <button aria-label="유스티아 루시페르네" aria-pressed="false"><img src="./assets/justia.webp" alt="" loading="lazy"></button>
+          <button aria-label="빌헬미나 3세" aria-pressed="false"><img src="./assets/wilhelmina.webp" alt="" loading="lazy"></button>
+          <button aria-label="다음 인물" data-direction="1"><svg><use href="#next"/></svg></button>
+        </div>
+        <div class="signature" aria-hidden="true"></div>
+        <a class="skip-cast" href="#game">게임 소개로 <svg><use href="#next"/></svg></a>
+      </div>
+    </section>
+
+    <section id="game" aria-labelledby="game-title">
+      <div class="game paper">
+      <div class="wrap">
+        <div class="heading"><h2 id="game-title">게임 소개</h2><span>GAMEPLAY</span></div>
+        <p class="intro">유메토리아는 Victoria 3의 판타지 토탈 컨버전 모드입니다. 성력 1336년부터 100년 동안, 한 나라를 이끌며 마왕의 귀환에 대비하세요.</p>
+        <div class="features">
+          <div class="feature-image">
+            <img loading="lazy" class="current" src="./assets/summon.webp" alt="대성전에서 소환된 사사키 유메">
+            <img loading="lazy" src="./assets/west.webp" alt="베라스의 증기기관차와 비행선" aria-hidden="true">
+            <img loading="lazy" src="./assets/diet.webp" alt="의회에 참석한 여제" aria-hidden="true">
+          </div>
+          <div class="choices">
+            <details name="feature" open>
+              <summary>왕실 용사 아틀리에</summary>
+              <p>아스텔리아에서 유메의 훈련과 휴식을 정하세요. 본편 2화를 마치면 첫 10회 소환은 무료입니다. 그다음부터는 왕실의 국고에서 비용이 나갑니다.</p>
+            </details>
+            <details name="feature">
+              <summary>마법과 증기기관</summary>
+              <p>마법사 부대를 늘리면 마석과 마도구 수요가 오릅니다. 마도구 공장에 유리를 댈 공장도 필요하겠지요. 군대를 키우는 동안 장바구니 물가도 살펴보세요.</p>
+            </details>
+            <details name="feature">
+              <summary>제후들의 한 표</summary>
+              <p>슈베리엔 대공국에서는 황제 선거와 제국의회 표결이 따로 열립니다. 황제를 지지한 제후도 새 법에는 반대할 수 있습니다. 법안마다 누구의 손을 잡을지 결정하세요.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section id="gallery" class="paper gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="heading"><h2 id="gallery-title">갤러리</h2><span>GALLERY</span></div>
+        <div class="prints"></div>
+      </div>
+    </section>
+    <section id="guide" class="start" aria-labelledby="guide-title">
+      <div class="wrap">
+        <div class="install">
+          <img src="./assets/thumbnail.webp" alt="" width="88" height="88" loading="lazy">
+          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.1.2 &nbsp; · &nbsp; Victoria 3 본편 필요</p></div>
+        </div>
+        <ol>
+          <li>Steam 창작마당에서 유메토리아를 <strong>구독</strong>하세요.</li>
+          <li>Victoria 3 런처에서 새 플레이 세트를 만들고 <strong>유메토리아만</strong> 켜세요.</li>
+          <li>언어를 <strong>한국어</strong>로 설정하고 새 게임을 시작하세요.</li>
+        </ol>
+        <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam 창작마당<svg class="out"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section class="faq paper" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <div>
+          <details><summary>어떤 버전에서 플레이할 수 있나요?</summary><p>Victoria 3 1.15 버전용입니다. 개발 기준은 1.15.3이며 추가 DLC 없이 시작할 수 있습니다.</p></details>
+          <details><summary>처음이라면 어느 나라가 좋을까요?</summary><p>용사를 키우고 남부를 재건하고 싶다면 아스텔리아 왕국을, 제후들과 협상하며 제국을 다스리고 싶다면 슈베리엔 대공국을 추천합니다.</p></details>
+          <details><summary>오류를 발견했어요. 어디로 알려야 하나요?</summary><p><a href="https://discord.com/invite/v7UrUHBzZe" target="_blank" rel="noopener">공식 디스코드</a>에 플레이한 나라와 게임 속 날짜, 오류가 발생하기 직전에 한 일을 알려주세요.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <img src="./assets/pav_yumetoria_logo.png" loading="lazy" alt="Yumetoria">
+    <p>유메토리아는 Victoria 3의 비공식 팬 제작 모드입니다.</p>
+    <a href="https://discord.com/invite/v7UrUHBzZe" target="_blank" rel="noopener">디스코드</a>
+    <a href="https://jwiki.kr/wiki/index.php/유메토리아" target="_blank" rel="noopener">위키</a>
+    <a href="#home" aria-label="맨 위로"><svg><use href="#next"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-label="일러스트 감상">
+    <img class="still" alt="">
+    <button class="close" aria-label="닫기" autofocus><svg><use href="#close"/></svg></button>
+    <p class="caption" aria-live="polite"></p>
+    <div class="transport">
+      <button aria-label="이전 장면" data-move="-1"><svg class="back"><use href="#next"/></svg></button>
+      <button class="playback" aria-label="재생"><svg><use href="#play"/></svg></button>
+      <span class="count"></span>
+      <button aria-label="다음 장면" data-move="1"><svg><use href="#next"/></svg></button>
+      <a class="save" download aria-label="일러스트 저장"><svg><use href="#download"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="linkbox" aria-labelledby="link-title">
+    <h2 id="link-title">페이지 주소 복사</h2>
+    <input aria-label="페이지 주소" readonly>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>

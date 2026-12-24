@@ -1,0 +1,96 @@
+/* Stack the stills inside a clipped frame, independent of the text. */
+.landscapes{position:absolute;inset:0;z-index:-2}
+.landscapes,.cast-art{overflow:hidden}
+.feature-image{aspect-ratio:16/9;position:relative}
+.feature-image img{position:absolute;inset:0;height:100%}
+:is(.landscapes,.feature-image) img{
+  opacity:0;transform-origin:68% 33%;transition:opacity .5s,scale .28s ease-out;
+}
+:is(.landscapes,.feature-image) img.current{opacity:1;scale:var(--zoom,1)}
+.landscapes img{transform-origin:66% 60%}
+
+.summoning{
+  position:relative;isolation:isolate;overflow:hidden;height:clamp(320px,55svh,55vw);
+  mask-image:linear-gradient(transparent,#000 15%,#000 82%,transparent);
+}
+.summoning img{
+  position:absolute;left:50%;top:0;translate:-50% 0;height:100%;width:auto;max-width:none;
+  mask-image:linear-gradient(90deg,transparent,#000 35% 65%,transparent);
+}
+.epoch{
+  display:flex;position:absolute;inset:0;align-items:center;justify-content:center;gap:.84em;
+  font:400 min(28vw,46svh)/1 Georgia,"Times New Roman",serif;letter-spacing:-.06em;
+}
+.epoch span{
+  padding:0 .08em .1em 0;background:linear-gradient(177deg,#b4cde8 10%,#fffafa 36%,#ecfcff 50%,#7c9ecd 91%);
+  background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #88cff636);
+}
+@media(max-aspect-ratio:6/5){
+  .summoning{height:min(80vw,47svh)}
+  .summoning img{width:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 39% 61%,transparent)}
+  .epoch{font-size:27vw;gap:1.28em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .summoning img{scale:calc(1 + var(--distance,0) * .57);transform-origin:50% 38%}
+  .epoch{opacity:calc(1 - var(--distance,0) * 1.3)}
+  .epoch span:first-child{translate:calc(-95% * var(--distance,0)) 0}
+  .epoch span:last-child{translate:calc(95% * var(--distance,0)) 0}
+}
+
+.tracked{position:relative;height:calc(var(--screen) + 185svh)}
+#game.tracked{height:calc(var(--screen) + 128svh)}
+.tracked>.stage,.tracked>.game{
+  position:sticky;top:var(--header);height:var(--screen);min-height:0;overflow:hidden;
+}
+.tracked>.cast,.tracked>.world{padding-block:4svh}
+.tracked>.game{display:grid;align-items:center;padding:3svh 0}
+.tracked .game .wrap{width:min(84%,166svh,1480px)}
+.tracked .intro{margin:1.8svh 0 4svh}
+.tracked .choices summary{padding-block:2.25svh}
+.tracked :is(.profile,.world-copy,.feature-image){
+  translate:0 var(--drift,0);transition:translate .28s ease-out;
+}
+.tracked>.world::after{border-color:#f9dcab66}
+.tracked>.cast::after,.tracked>.game::after,.tracked .world-inner::after{
+  content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--accent,#ffdea3);
+  transform:scaleX(var(--progress,0));transform-origin:left;pointer-events:none;
+}
+.tracked>.game::after{background:var(--aqua)}
+@media(max-aspect-ratio:6/5){
+  .tracked>.world{padding-block:0 8svh}
+  .tracked>.cast{padding-block:0 6svh;gap:3.6svh}
+  .tracked .skip-cast{display:none}
+  .tracked .world-copy{min-height:16em}
+  .tracked .world-inner{max-width:680px}
+  .tracked .places{margin-top:12px}
+}
+@media(min-aspect-ratio:6/5) and (max-height:760px){
+  .tracked>.cast{padding-bottom:10svh;gap:4svh}
+  .tracked .world h2,.tracked .profile h2{font-size:min(4.2vw,7.3svh)}
+  .tracked .cast-controls button[aria-pressed]{width:min(5.5vw,10svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .skies{
+    translate:0 calc(var(--exit,0) * 35%);scale:calc(1 + var(--exit,0) * .16);
+    transform-origin:72% 26%;
+  }
+  .home .hero-text{
+    animation-fill-mode:backwards;
+    translate:0 calc(var(--exit,0) * 20svh);
+  }
+  .hero-text:not(:has(:focus-visible)){opacity:calc(1 - var(--exit,0) * 2.2)}
+  .home.faded .hero-text{pointer-events:none}
+  .home.passed .sparkles i{animation-play-state:paused}
+  @supports (animation-timeline:view()){
+    .chronicle li,.prints button,.install,.start li,.gallery .heading,.faq .wrap{
+      animation:materialize linear both;animation-timeline:view();animation-range:entry 0% entry 85%;
+    }
+    .chronicle li:nth-child(2n),.prints button:nth-child(2n){animation-range:entry 12% entry 100%}
+    .gallery .prints button:focus-visible{animation:none}
+    .stage :is(.landscapes,.cast-scenery){
+      animation:unveil linear both;animation-timeline:view();animation-range:entry 0% entry 96%;
+    }
+  }
+}
+@keyframes materialize{from{opacity:.06;translate:0 36px;scale:.96}to{opacity:1;translate:0;scale:1}}
+@keyframes unveil{from{clip-path:inset(0 7%);filter:brightness(.52)}to{clip-path:inset(0);filter:brightness(1)}}

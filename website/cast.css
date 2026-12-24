@@ -1,0 +1,71 @@
+.cast-art,.cast-scenery,.cast-actors,.cast-scenery img{position:absolute;inset:0}
+.cast-art{z-index:-1;pointer-events:none}
+.cast-scenery{isolation:isolate}
+.cast-scenery img,.cast-actors img{opacity:0}
+.cast-art .current{opacity:1;z-index:1}
+.cast-scenery img{
+  width:100%;height:100%;object-fit:cover;object-position:58% 41%;
+  transform-origin:center;scale:calc(var(--zoom,1) + .05);
+  translate:var(--drift,0px) 0;transition:scale .38s ease-out, translate .38s ease-out;
+}
+.cast-scenery::after{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(110deg,#050a1afc 2%,#0a1025bd 33%,transparent 68%),
+    radial-gradient(ellipse at 75% 46%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 55%);
+}
+.cast-actors{isolation:isolate}
+.cast-actors img{
+  position:absolute;top:3.5%;left:72%;height:min(140svh,max(98%,57.5vw));width:auto;max-width:none;
+  translate:-50% 0;transform-origin:50% 30%;
+  scale:calc(1 + (var(--zoom,1) - 1) * .46);transition:scale .3s ease-out;
+  mask-image:linear-gradient(90deg,transparent,#000 9%);
+}
+.cast-art::after{
+  background:linear-gradient(90deg,#0a12262e 22%,#09112388 35%,transparent 55%),
+    linear-gradient(0deg,#030817bf,transparent 32%);
+}
+.cast-streak{
+  position:absolute;top:-25%;left:50%;width:8%;height:150%;opacity:0;
+  background:linear-gradient(90deg,transparent 12%,var(--accent) 92%,white 98%);
+  border-right:2px solid #fff;box-shadow:8px 0 50px var(--accent);
+}
+.cast-streak::after{
+  content:"";position:absolute;inset:0 -28% 0 auto;width:6%;
+  border-inline:2px solid var(--accent);background:#fff8;
+}
+.cast .profile{text-shadow:0 2px 10px #040b2088}
+.cast .bio{min-height:3lh}
+.profile h2{white-space:normal}
+.profile h2 span{display:block}
+.signature{line-height:1.2;text-shadow:0 2px 20px #03061ebf}
+.signature::before{margin-bottom:5px}
+@media(min-aspect-ratio:5/2){
+  .cast-actors img{mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+}
+@media(max-aspect-ratio:6/5){
+  .cast-actors img{
+    top:3%;left:50%;height:clamp(56%,112vw,72%);
+    mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent),linear-gradient(#000 68%,transparent);
+    mask-composite:intersect;
+  }
+  .cast-scenery::after{background:linear-gradient(transparent 10%,#0811258f 60%,#081125 85%)}
+  .cast-art::after{background:linear-gradient(transparent 30%,#081125d9 54%,#081125 73%)}
+  .profile h2 span{display:inline}
+  .cast .bio{min-height:0}
+}
+@media(aspect-ratio > 6/5) and (max-aspect-ratio:3/2){
+  .cast-actors img{left:76%}
+  .cast-art::after{
+    background:linear-gradient(90deg,#060b1c88 39%,transparent 65%),linear-gradient(0deg,#030817c9,transparent 29%);
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .cast{view-timeline:--cast-entry}
+    .cast-actors{
+      animation:approach linear both;animation-timeline:--cast-entry;
+      animation-range:entry 8% entry 86%;
+    }
+  }
+}
+@keyframes approach{from{translate:14% 9%;scale:1.1;opacity:.25}to{translate:0;scale:1;opacity:1}}
