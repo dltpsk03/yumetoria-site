@@ -201,6 +201,8 @@ function setPerson(i,direction=Math.sign(i-person)) {
   find('.bio').textContent = bio;
   find('.signature').textContent = name;
   find('.signature').dataset.name = english;
+  characters.dataset.actor = people[i][0];
+  characters.dispatchEvent(new CustomEvent('castchange',{detail:i}));
   changeCast(previous,i,direction);
 }
 const choosePerson = i => goToScene(castTrack,i);
@@ -300,6 +302,7 @@ function scrub(track,top) {
 let pending = false;
 function syncPage() {
   pending = false;
+  if (typeof window.scrollStory === 'function') window.scrollStory();
   const y = header.offsetHeight;
   let active = 0;
   sections.forEach((section,i) => {
@@ -339,11 +342,12 @@ syncPage();
 
 const gallery = [
   ['dawn','항구의 아침'],['summon','용사 소환'],['yume-story','해 질 무렵의 검술 훈련'],
+  ['battle','밀레노바의 전장'],['imperial-hall','개회 전의 의사당'],
   ['ria-story','리아의 연구실'],['justia-story','마왕의 딸'],['diet','제국의회'],
   ['east','아샤문드의 등불'],['west','베라스의 철도'],['tower','마탑의 천문대'],['throne','여든 해의 기다림']
 ];
 const prologue = [
-  ['throne','성력 1256년, 용사의 검이 마왕을 쓰러뜨렸다.'],
+  ['battle','성력 1256년, 용사의 검이 마왕을 쓰러뜨렸다.'],
   ['west','여든 해가 지나고, 전쟁이 휩쓸고 간 땅에 기찻길이 놓였다.'],
   ['tower','마탑의 학자들이 헤아린 마왕의 귀환까지 남은 시간은 스무 해.'],
   ['summon','성력 1336년, 소환진 한가운데서 한 소녀가 눈을 떴다.'],
@@ -374,7 +378,7 @@ function showFrame(index) {
   frame = wrap(index,slides.length);
   const [key,text] = slides[frame];
   still.src = asset(key);
-  still.alt = gallery.find(([k]) => key === k)[1];
+  still.alt = gallery.find(([k]) => key === k)?.[1] || text;
   save.href = still.src;
   save.download = 'Yumetoria-' + key + '.webp';
   find('.caption').textContent = text;
@@ -382,9 +386,9 @@ function showFrame(index) {
   if (!reduced.matches) still.animate([{opacity:.3},{opacity:1}],{duration:400});
   if (timer) play();
 }
-function openViewer(story,index) {
+function openViewer(story,index,collection=gallery) {
   pause();
-  slides = story ? prologue : gallery;
+  slides = story ? prologue : collection;
   viewer.classList.toggle('story',story);
   viewer.setAttribute('aria-label',story ? '프롤로그' : '갤러리');
   playback.hidden = !story;
@@ -393,7 +397,10 @@ function openViewer(story,index) {
   showFrame(index);
   if (story && !reduced.matches) play();
 }
-gallery.forEach(([key, title],i) => {
+function paintCollection(items) {
+  const grid=find('.prints');
+  grid.replaceChildren();
+  items.forEach(([key,title],i) => {
   const b = document.createElement('button');
   const img = new Image();
   img.alt = '';
@@ -402,9 +409,11 @@ gallery.forEach(([key, title],i) => {
   const caption = document.createElement('span');
   caption.textContent = title;
   b.append(img,caption);
-  b.onclick = () => openViewer(false,i);
-  find('.prints').append(b);
-});
+    b.onclick = () => openViewer(false,i,items);
+    grid.append(b);
+  });
+}
+paintCollection(gallery);
 all('[data-watch]').forEach(b => b.onclick = () => openViewer(true,0));
 all('[data-move]').forEach(b => b.onclick = () => showFrame(frame+Number(b.dataset.move)));
 onSwipe(viewer,d => showFrame(frame+d));
@@ -413,7 +422,7 @@ playback.onclick = () => {
   if (frame === slides.length-1) showFrame(0);
   play();
 };
-find('.close').onclick = () => viewer.close();
+find('.close',viewer).onclick = () => viewer.close();
 viewer.onclose = pause;
 document.addEventListener('visibilitychange',() => { if (document.hidden) pause(); });
 document.addEventListener('keydown',e => {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>유메토리아 | Yumetoria · Victoria 3</title>
   <meta name="description" content="마왕이 깨어나기까지 남은 시간은 20년. 성력 1336년, 사사키 유메와 함께하는 Victoria 3 판타지 토탈 컨버전 모드 유메토리아를 만나보세요.">
-  <meta name="theme-color" content="#f7fbff">
+  <meta name="theme-color" content="#0a2038">
   <meta property="og:title" content="유메토리아 | Yumetoria">
   <meta property="og:type" content="website">
   <meta property="og:description" content="성력 1336년, 마왕이 깨어나기까지 앞으로 20년. Victoria 3 판타지 토탈 컨버전 모드">
@@ -13,14 +13,19 @@
   <link rel="icon" href="./assets/thumbnail.webp">
   <link rel="preload" as="image" href="./assets/dawn.webp">
   <link rel="preload" as="image" href="./assets/runners.webp">
-  <link rel="preload" as="font" href="./fonts/pretendard-Bold.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/font.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./entrance.css">
   <link rel="stylesheet" href="./motion.css">
   <link rel="stylesheet" href="./cast.css">
+  <link rel="stylesheet" href="./celestial.css">
+  <link rel="stylesheet" href="./atlas.css">
+  <link rel="stylesheet" href="./library.css">
   <script defer src="./entrance.js"></script>
   <script defer src="./site.js"></script>
+  <script defer src="./borders.js"></script>
+  <script defer src="./atlas.js"></script>
+  <script defer src="./experience.js"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,7 +46,7 @@
     <source src="./assets/pav_yumetoria_main_theme.mp3" type="audio/mpeg">
   </audio>
   <dialog id="welcome" aria-labelledby="greeting">
-    <div class="orbit" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true"><div class="dial"></div></div>
     <div class="gate">
       <img class="gate-logo" src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아">
       <div class="route">
@@ -61,10 +66,13 @@
     <a class="brand" href="#home" aria-label="유메토리아 홈"><img src="./assets/pav_yumetoria_logo.png" alt="Yumetoria"></a>
     <nav id="nav" aria-label="주요 메뉴">
       <a href="#home" aria-current="location"><small>HOME</small>홈</a>
-      <a href="#world"><small>WORLD</small>세계관</a>
+      <a href="#history"><small>PROLOGUE</small>서막</a>
       <a href="#characters"><small>CHARACTERS</small>캐릭터</a>
+      <a href="#atlas"><small>ATLAS</small>세계지도</a>
+      <a href="#world"><small>WORLD</small>세계관</a>
       <a href="#game"><small>GAMEPLAY</small>게임 소개</a>
-      <a href="#gallery"><small>GALLERY</small>갤러리</a>
+      <a href="#news"><small>NEWS</small>소식</a>
+      <a href="#gallery"><small>MEDIA</small>미디어</a>
     </nav>
     <button id="music" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
       <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -84,6 +92,7 @@
         <img data-src="./assets/summon.webp" alt="소환진에서 빛에 둘러싸인 유메">
         <img data-src="./assets/diet.webp" alt="제국의회에 선 빌헬미나 3세">
       </div>
+      <div class="sky-drift" aria-hidden="true"></div>
       <div class="sparkles" aria-hidden="true"></div>
       <div class="hero-text">
         <h1><img src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아"></h1>
@@ -100,8 +109,99 @@
         <button data-scene="2" aria-label="제국의회" aria-pressed="false"></button>
         <button data-step="1" aria-label="다음 일러스트"><svg><use href="#next"/></svg></button>
       </div>
-      <a class="scroll" href="#world">SCROLL<svg><use href="#next"/></svg></a>
+      <a class="scroll" href="#history">SCROLL<svg><use href="#next"/></svg></a>
       <p class="mod">유메토리아 <i></i> Victoria 3 토탈 컨버전 모드</p>
+    </section>
+
+    <section id="history" aria-label="서막">
+      <div class="passage">
+        <div class="past"></div><div class="future"></div>
+        <div class="embers" aria-hidden="true"></div>
+        <div class="era before"><span>성력 1256년</span><h2>마왕이 쓰러진 지 <em>80</em>년</h2>
+          <p>밀레노바의 성문 앞에서 전쟁이 끝났다.<br>전장을 떠난 용사는 폐허 위에 나라를 세웠다.</p></div>
+        <div class="era after"><span>성력 1336년</span><h2>마왕의 귀환까지 <em>20</em>년</h2>
+          <p>군대가 지나간 자리에 기찻길이 놓이고,<br>왕궁 깊은 곳에서 다시 소환진이 빛난다.</p></div>
+        <a href="#chronicle" class="chapter-link">두 번째 용사 <svg><use href="#next"/></svg></a>
+      </div>
+    </section>
+
+    <section id="chronicle" class="chronicle" aria-labelledby="chronicle-title">
+      <div class="summoning" aria-hidden="true">
+        <img src="./assets/summon.webp" loading="lazy" alt="">
+        <div class="dial" aria-hidden="true"></div>
+        <div class="epoch"><span>13</span><span>36</span></div>
+      </div>
+      <div class="wrap">
+        <h2 id="chronicle-title"><svg aria-hidden="true"><use href="#star"/></svg>성력 연표<svg aria-hidden="true"><use href="#star"/></svg></h2>
+        <ol>
+          <li><time>1256</time><b>마왕의 패배</b><p>선대 용사가 마왕을 쓰러뜨리고 제2차 밀레노바 공방전이 끝난다.</p></li>
+          <li><time>1257</time><b>아스텔리아 건국</b><p>흩어졌던 사람들이 용사 곁에 모여든다. 용사는 새 왕국의 초대 국왕이 된다.</p></li>
+          <li><time>1258</time><b>전후의 약속</b><p>마왕령과 아스텔리아가 중앙대륙 영구강화 및 재건협력 조약을 맺는다.</p></li>
+          <li><time>1336</time><b>두 번째 용사</b><p>사사키 유메가 소환된다. 마왕의 귀환을 앞두고 각국이 다시 움직인다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="characters" class="characters" aria-label="캐릭터">
+      <div class="cast stage">
+        <div class="cast-art" aria-hidden="true">
+          <div class="cast-scenery"></div>
+          <div class="cast-streak"></div>
+          <div class="cast-atmosphere"></div>
+          <div class="cast-actors"></div>
+          <div class="cast-particles"></div>
+        </div>
+        <div class="profile" aria-live="polite">
+          <p class="role"></p>
+          <h2></h2>
+          <p class="bio"></p>
+        </div>
+        <div class="cast-more"><button id="profile-open">인물 기록</button><button id="art-open">일러스트 감상</button></div>
+        <div class="cast-controls" role="group" aria-label="인물 선택">
+          <button aria-label="이전 인물" data-direction="-1"><svg class="back"><use href="#next"/></svg></button>
+          <button aria-label="사사키 유메" aria-pressed="true"><img src="./assets/yume.webp" alt="" loading="lazy"></button>
+          <button aria-label="리아 폰 아스트라" aria-pressed="false"><img src="./assets/ria.webp" alt="" loading="lazy"></button>
+          <button aria-label="유스티아 루시페르네" aria-pressed="false"><img src="./assets/justia.webp" alt="" loading="lazy"></button>
+          <button aria-label="빌헬미나 3세" aria-pressed="false"><img src="./assets/wilhelmina.webp" alt="" loading="lazy"></button>
+          <button aria-label="다음 인물" data-direction="1"><svg><use href="#next"/></svg></button>
+        </div>
+        <div class="autograph" aria-hidden="true"></div>
+        <div class="signature" aria-hidden="true"></div>
+        <a class="skip-cast" href="#atlas">세계지도로 <svg><use href="#next"/></svg></a>
+      </div>
+    </section>
+
+    <section id="atlas" aria-labelledby="atlas-heading">
+      <div class="chart">
+        <div class="atlas-title"><h2 id="atlas-heading">성력 1336년의 세계</h2>
+          <div class="regions" role="group" aria-label="지도 범위">
+            <button data-region="all">전 세계</button><button data-region="west">베라스</button><button data-region="east">아샤문드</button>
+          </div>
+        </div>
+        <div class="sea" aria-label="국경과 추천 국가 위치">
+          <div class="cartography">
+            <img width="2048" height="904" loading="lazy" src="./assets/atlas.svg" alt="성력 1336년, 베라스와 아샤문드의 국경">
+            <svg viewBox="0 0 2048 904" aria-hidden="true"></svg>
+          </div>
+          <div class="pins"></div>
+        </div>
+        <div class="map-tools">
+          <button data-zoom="-1" aria-label="지도 축소">−</button>
+          <button data-zoom="1" aria-label="지도 확대">＋</button>
+          <button id="recenter">선택 국가로</button>
+        </div>
+        <small class="chart-note">124개국의 국경 · 추천 국가 8곳</small>
+      </div>
+      <div class="gazette">
+        <div class="nation" aria-live="polite">
+          <div class="banner"><img class="sovereign" alt="" loading="lazy"><img class="flag" alt="" loading="lazy"></div>
+          <div class="nation-copy">
+            <p class="difficulty"></p><h3></h3><p class="leader"></p><p class="conflict"></p>
+            <h4>첫 목표</h4><p class="mandate"></p>
+          </div>
+        </div>
+        <div class="countries" role="group" aria-label="추천 국가 선택"></div>
+      </div>
     </section>
 
     <section id="world" aria-labelledby="world-title">
@@ -127,79 +227,71 @@
     </div>
     </section>
 
-    <section id="chronicle" class="chronicle" aria-labelledby="chronicle-title">
-      <div class="summoning" aria-hidden="true">
-        <img src="./assets/summon.webp" loading="lazy" alt="">
-        <div class="epoch"><span>13</span><span>36</span></div>
-      </div>
-      <div class="wrap">
-        <h2 id="chronicle-title"><svg aria-hidden="true"><use href="#star"/></svg>성력 연표<svg aria-hidden="true"><use href="#star"/></svg></h2>
-        <ol>
-          <li><time>1256</time><b>마왕의 패배</b><p>선대 용사가 마왕을 쓰러뜨리고 제2차 밀레노바 공방전이 끝난다.</p></li>
-          <li><time>1257</time><b>아스텔리아 건국</b><p>흩어졌던 사람들이 용사 곁에 모여든다. 용사는 새 왕국의 초대 국왕이 된다.</p></li>
-          <li><time>1258</time><b>전후의 약속</b><p>마왕령과 아스텔리아가 중앙대륙 영구강화 및 재건협력 조약을 맺는다.</p></li>
-          <li><time>1336</time><b>두 번째 용사</b><p>사사키 유메가 소환된다. 마왕의 귀환을 앞두고 각국이 다시 움직인다.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="characters" class="characters" aria-label="캐릭터">
-      <div class="cast stage">
-        <div class="cast-art" aria-hidden="true">
-          <div class="cast-scenery"></div>
-          <div class="cast-streak"></div>
-          <div class="cast-actors"></div>
-        </div>
-        <div class="profile" aria-live="polite">
-          <p class="role"></p>
-          <h2></h2>
-          <p class="bio"></p>
-        </div>
-        <div class="cast-controls" role="group" aria-label="인물 선택">
-          <button aria-label="이전 인물" data-direction="-1"><svg class="back"><use href="#next"/></svg></button>
-          <button aria-label="사사키 유메" aria-pressed="true"><img src="./assets/yume.webp" alt="" loading="lazy"></button>
-          <button aria-label="리아 폰 아스트라" aria-pressed="false"><img src="./assets/ria.webp" alt="" loading="lazy"></button>
-          <button aria-label="유스티아 루시페르네" aria-pressed="false"><img src="./assets/justia.webp" alt="" loading="lazy"></button>
-          <button aria-label="빌헬미나 3세" aria-pressed="false"><img src="./assets/wilhelmina.webp" alt="" loading="lazy"></button>
-          <button aria-label="다음 인물" data-direction="1"><svg><use href="#next"/></svg></button>
-        </div>
-        <div class="signature" aria-hidden="true"></div>
-        <a class="skip-cast" href="#game">게임 소개로 <svg><use href="#next"/></svg></a>
-      </div>
-    </section>
-
     <section id="game" aria-labelledby="game-title">
       <div class="game paper">
       <div class="wrap">
         <div class="heading"><h2 id="game-title">게임 소개</h2><span>GAMEPLAY</span></div>
         <p class="intro">유메토리아는 Victoria 3의 판타지 토탈 컨버전 모드입니다. 성력 1336년부터 100년 동안, 한 나라를 이끌며 마왕의 귀환에 대비하세요.</p>
         <div class="features">
-          <div class="feature-image">
-            <img loading="lazy" class="current" src="./assets/summon.webp" alt="대성전에서 소환된 사사키 유메">
-            <img loading="lazy" src="./assets/west.webp" alt="베라스의 증기기관차와 비행선" aria-hidden="true">
-            <img loading="lazy" src="./assets/diet.webp" alt="의회에 참석한 여제" aria-hidden="true">
-          </div>
+          <button class="feature-image" aria-label="게임 화면 크게 보기">
+            <img loading="lazy" class="current" src="./assets/play-summon.webp" alt="용사 소환 이벤트 화면">
+            <img loading="lazy" src="./assets/play-map.webp" alt="남방 개척청과 아스텔리아의 지도" aria-hidden="true">
+            <img loading="lazy" src="./assets/play-diet.webp" alt="그로스샤프트 제국의회 화면" aria-hidden="true">
+            <img loading="lazy" src="./assets/play-king.webp" alt="아스텔리아 정치 화면" aria-hidden="true">
+            <span><svg><use href="#out"/></svg> 화면 확대</span>
+          </button>
           <div class="choices">
             <details name="feature" open>
               <summary>왕실 용사 아틀리에</summary>
-              <p>아스텔리아에서 유메의 훈련과 휴식을 정하세요. 본편 2화를 마치면 첫 10회 소환은 무료입니다. 그다음부터는 왕실의 국고에서 비용이 나갑니다.</p>
+              <p>기억의 서에서 유메의 이야기를 읽고 수련과 휴식을 정하세요. 본편 2화 뒤 첫 10회 소환은 무료입니다. 그다음부터는 왕실의 국고에서 비용이 나갑니다.</p>
             </details>
             <details name="feature">
-              <summary>마법과 증기기관</summary>
-              <p>마법사 부대를 늘리면 마석과 마도구 수요가 오릅니다. 마도구 공장에 유리를 댈 공장도 필요하겠지요. 군대를 키우는 동안 장바구니 물가도 살펴보세요.</p>
+              <summary>남방 개척청</summary>
+              <p>전쟁으로 황폐해진 남부를 되살리세요. 개척청에서 아직 풀지 못한 과제를 확인하고, 남쪽으로 길을 내며 정착지를 넓혀 갑니다.</p>
             </details>
             <details name="feature">
               <summary>제후들의 한 표</summary>
               <p>슈베리엔 대공국에서는 황제 선거와 제국의회 표결이 따로 열립니다. 황제를 지지한 제후도 새 법에는 반대할 수 있습니다. 법안마다 누구의 손을 잡을지 결정하세요.</p>
             </details>
+            <details name="feature">
+              <summary>왕국을 움직이는 사람들</summary>
+              <p>국왕 루돌프 3세가 이끄는 아스텔리아. 왕실이 유메의 훈련을 맡는 동안, 의회 밖의 이해집단은 어떤 법을 원하는지 살펴보세요.</p>
+            </details>
           </div>
         </div>
+        <p class="play-note">개발 중 촬영한 게임 화면으로, 현재 버전과 차이가 있을 수 있습니다.</p>
       </div>
+      </div>
+    </section>
+    <section class="factory" aria-labelledby="factory-title">
+      <div class="wrap">
+        <div class="blueprint">
+          <h2 id="factory-title">마석이 등불이 되기까지</h2>
+          <p>전선의 마법사와 가정의 등불에는 모두 마도구가 필요합니다. 공장의 생산 방식을 바꾸면 새로 확보해야 할 자원은 무엇일까요?</p>
+          <div class="methods" role="group" aria-label="마도구 공장 생산 방식">
+            <button aria-pressed="true">표준 회로 대량생산</button><button aria-pressed="false">고위마석 대마술 공정</button>
+          </div>
+          <small>공장 1단계가 인력과 자원을 모두 갖췄을 때의 기본값입니다. 기술과 생산량 보정에 따라 실제 수치는 달라집니다.</small>
+        </div>
+        <div class="recipe" aria-live="polite">
+          <div class="resources"><img src="./assets/mana_stone.webp" loading="lazy" width="164" height="164" alt=""><div></div></div>
+          <svg aria-hidden="true"><use href="#next"/></svg>
+          <div class="output"><img src="./assets/arcane_goods.webp" loading="lazy" width="164" height="164" alt="">마도구 <strong>75</strong></div>
+        </div>
+      </div>
+    </section>
+    <section id="news" class="bulletin" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="heading"><h2 id="news-title">유메토리아 소식</h2><span>NEWS</span></div>
+        <div class="dispatch"><div class="cover" aria-hidden="true"></div><div class="posts"></div></div>
       </div>
     </section>
     <section id="gallery" class="paper gallery" aria-labelledby="gallery-title">
       <div class="wrap">
-        <div class="heading"><h2 id="gallery-title">갤러리</h2><span>GALLERY</span></div>
+        <div class="heading"><h2 id="gallery-title">미디어</h2><span>MEDIA</span></div>
+        <div class="collections" role="group" aria-label="미디어 종류">
+          <button aria-pressed="true">일러스트</button><button aria-pressed="false">PC 배경화면</button><button aria-pressed="false">모바일 배경화면</button><button aria-pressed="false">게임 화면</button>
+        </div>
         <div class="prints"></div>
       </div>
     </section>
@@ -235,6 +327,10 @@
     <a href="https://jwiki.kr/wiki/index.php/유메토리아" target="_blank" rel="noopener">위키</a>
     <a href="#home" aria-label="맨 위로"><svg><use href="#next"/></svg></a>
   </footer>
+  <dialog id="record" aria-labelledby="record-title">
+    <button class="close" aria-label="기록 닫기"><svg><use href="#close"/></svg></button>
+    <div class="record-body"></div>
+  </dialog>
   <dialog id="viewer" aria-label="일러스트 감상">
     <img class="still" alt="">
     <button class="close" aria-label="닫기" autofocus><svg><use href="#close"/></svg></button>

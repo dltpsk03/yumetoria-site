@@ -1,10 +1,17 @@
 # 유메토리아 · Yumetoria
 
-[소개 페이지](https://dltpsk03.github.io/yumetoria-site/) · [캐릭터](https://dltpsk03.github.io/yumetoria-site/#characters) · [Steam 창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009)
+[소개 페이지](https://dltpsk03.github.io/yumetoria-site/) · [캐릭터](https://dltpsk03.github.io/yumetoria-site/#characters) · [세계지도](https://dltpsk03.github.io/yumetoria-site/#atlas) · [미디어](https://dltpsk03.github.io/yumetoria-site/#gallery) · [Steam 창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009)
 
 성력 1336년, 마왕이 돌아오기까지 앞으로 20년. Victoria 3 판타지 토탈 컨버전 모드 유메토리아의 세계와 인물을 소개합니다.
 
 ![항구도시를 함께 달리는 유메와 리아](./website/assets/dawn.webp)
+
+## 둘러보기
+
+- 서막에서 밀레노바의 전장이 도시로 변한 여든 해를 따라가세요. 소환된 용사와 마탑주, 섭정과 여제의 기록을 열면 각 인물의 나라로 바로 이동합니다.
+- 성력 1336년의 124개국 국경을 담은 지도에서 추천 국가 여덟 곳의 통치자와 첫 목표를 확인하세요.
+- 실제 개발 화면을 확대해 보고 마도구 공장의 두 생산 방식을 비교해 보세요.
+- 일러스트, PC 및 모바일용 배경화면과 게임 화면은 미디어에서 감상하고 저장할 수 있습니다.
 
 ## 실행과 배포
 
