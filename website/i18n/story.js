@@ -1,7 +1,7 @@
 // Korean source, Japanese, English, Simplified Chinese
 const storyText = [
   ["동방 아샤문드","東方アシャムンド","Ashamund in the East","东方的阿夏蒙德"],
-  ["해가 지면 세진국의 포구에는 등불이 하나둘 걸린다. 먼바다를 건너온 배들이 부두에 닿고, 상인들은 짐을 풀며 서방의 소식을 전한다.","日が暮れるとセジン国の港に一つ、また一つと灯りがともる。海を渡ってきた船が桟橋に着き、商人たちは荷をほどきながら西方の話をする。","At dusk, lights flicker on along the docks of Sejin. Ships arrive from across the sea, and merchants share news from the west as they unload.","暮色降临，塞津国的港口亮起盏盏灯火。远渡重洋的船只靠上码头，商人一边卸货，一边讲述西方的见闻。"],
+  ["해가 지면 세진국의 포구에는 등불이 하나둘 걸린다. 먼바다를 건너온 배들이 부두에 닿고, 상인들은 짐을 풀며 서방의 소식을 전한다.","日が暮れると世珍国の港に一つ、また一つと灯りがともる。海を渡ってきた船が桟橋に着き、商人たちは荷をほどきながら西方の話をする。","At dusk, lights flicker on along the docks of Sejin. Ships arrive from across the sea, and merchants share news from the west as they unload.","暮色降临，世珍国的港口亮起盏盏灯火。远渡重洋的船只靠上码头，商人一边卸货，一边讲述西方的见闻。"],
   ["마왕이 돌아온다는 예언도, 용사가 나타났다는 소문도 그 뱃길을 따라 동방에 이르렀다.","魔王が帰還するという予言も、勇者が現れたという噂も、同じ航路をたどって東方へ届いた。","The prophecy of the Demon King’s return and rumors of a new hero followed those same routes east.","魔王即将归来的预言和勇者现身的传闻，也沿着这些航线传到了东方。"],
   ["일루미나티아의 마탑","イルミナティアの魔塔","The Tower of Illuminatia","伊露米纳提亚的魔塔"],
   ["마탑주 리아 폰 아스트라의 책상에는 오래된 기록이 산처럼 쌓였다. 용사가 이기더라도 마왕이 다시 깨어난다면, 이 싸움은 언제 끝날까.","魔塔主リア・フォン・アストラの机には古い記録が山と積まれている。勇者が勝っても魔王がまた目覚めるなら、この戦いはいつ終わるのか。","Ancient records cover the desk of Ria von Astra, head of the Tower. If the Demon King wakes again even after the hero wins, when will the fighting end?","魔塔之主莉娅·冯·阿斯特拉的书桌上，古老的记录堆积如山。若勇者获胜后魔王仍会苏醒，这场仗何时才能结束？"],
@@ -60,7 +60,7 @@ const storyText = [
   ["섭정 유스티아 루시페르네","摂政ユスティア・ルシフェルネ","Regent Justia Luciferne","摄政尤斯蒂娅·路西菲尔内"],
   ["마왕이 사라진 뒤 여든 해 동안 섭정이 지켜 온 땅. 이제 아버지가 돌아올 날이 다가온다.","魔王が姿を消して八十年、摂政が守り抜いてきた地。父が戻る日が近づいている。","The regent has held these lands for eighty years since the Demon King vanished. Her father’s return draws near.","魔王消失后，摄政守护这片土地已有八十年。父亲归来的日子近了。"],
   ["세 거점을 지키며 마왕의 귀환에 대비하세요.","三つの拠点を守り、魔王の帰還に備えましょう。","Hold the three strongholds and prepare for the Demon King’s return.","守住三处据点，为魔王归来做好准备。"],
-  ["세진국","セジン国","Kingdom of Sejin","塞津国"],
+  ["세진국","世珍国","Kingdom of Sejin","世珍国"],
   ["국왕 송현","国王ソン・ヒョン","King Song Hyeon","国王宋贤"],
   ["대양국과 카미나리 황국 사이에 자리한 반도 왕국. 여섯 정파가 모이는 어전에서 국왕은 나라의 돈을 어디에 썼는지 밝혀야 한다.","テヤン国と神成皇国に挟まれた半島の王国。六つの政派が集う御前会議で、王は国費の使途を明らかにしなければならない。","A peninsular kingdom between Daeyang and Kaminari. At court the king must account for his spending before six factions.","位于大洋国与神成皇国之间的半岛王国。六大政派齐聚御前，国王必须交代国库的钱花在了哪里。"],
   ["교육에 투자하고 내해의 두 강국과 교섭해 자립의 길을 여세요.","教育に投資し、内海の二大国と交渉して自立の道を開きましょう。","Invest in education and negotiate with the two powers of the Inner Sea to secure your independence.","投资教育，与内海两大强国交涉，开辟自主之路。"],
