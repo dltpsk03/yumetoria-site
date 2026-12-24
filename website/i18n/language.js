@@ -107,7 +107,12 @@ const language = (() => {
         trigger.focus({preventScroll:true});
       }
     });
-    root.addEventListener('focusout', e => { if (e.relatedTarget && !root.contains(e.relatedTarget)) close(); });
+    root.addEventListener('focusout', e => {
+      // WebKit focuses the enclosing dialog between a press and its click.
+      // Keep the option mounted until the click arrives. Outside presses close below.
+      const next = e.relatedTarget;
+      if (next instanceof Element && !root.contains(next) && !next.contains(root)) close();
+    });
     document.addEventListener('pointerdown', e => { if (!root.contains(e.target)) close(); });
     pickers.push(() => {
       trigger.setAttribute('aria-label',text('언어 설정')+' · '+options[current]);

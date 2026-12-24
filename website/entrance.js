@@ -35,6 +35,12 @@
   // Direct links and return visits within this tab go straight to the page.
   if (location.hash || !gate.showModal) return;
   try { if (sessionStorage.getItem('yumetoria-entered')) return; } catch {}
+  const status = gate.querySelector('.loading-status span');
+  function updateStatus() {
+    status.textContent = t(meter.value === 100 ? '입장 준비 완료' : '불러오는 중');
+  }
+  language.onChange(updateStatus);
+  updateStatus();
   gate.showModal();
   const orbit = gate.querySelector('.orbit');
   for (const [i,angle] of [12,36,59,118,157,184,210,248,313,337].entries()) {
@@ -74,7 +80,7 @@
     const percent = Math.round(100 * ++completed / loads.length);
     meter.value = percent;
     gate.querySelector('output').textContent = percent + '%';
-    if (percent === 100) gate.querySelector('.loading-status span').textContent = 'READY';
+    if (percent === 100) updateStatus();
   }
   loads.forEach(load => load.then(tick,tick));
 })();

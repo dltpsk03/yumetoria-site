@@ -7,6 +7,8 @@ const interfaceText = [
   ["유메토리아","ユメトリア","Yumetoria","梦托利亚"],
   ["나란히 달려가는 리아와 유메","並んで走るリアとユメ","Ria and Yume running side by side","莉娅和梦并肩奔跑"],
   ["첫 화면 로딩","初期画面を読み込み中","Loading the opening scene","正在加载首页"],
+  ["불러오는 중","読み込み中","LOADING","加载中"],
+  ["입장 준비 완료","準備完了","READY","准备就绪"],
   ["배경음악을 켜고 입장할까요?","BGMを流して入場しますか？","Play music as you enter?","进入时播放背景音乐吗？"],
   ["음악 켜고 입장","BGMあり","With music","开启音乐"],
   ["소리 없이 입장","音声なし","Without sound","静音进入"],
