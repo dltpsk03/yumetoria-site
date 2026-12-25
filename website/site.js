@@ -38,18 +38,25 @@ document.addEventListener('click',e => {
 header.addEventListener('focusout',e => {
   if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
 });
-async function copyPage(url) {
+async function copyText(value, title, confirmation) {
   try {
-    await navigator.clipboard.writeText(url);
-    find('.toast').textContent = t('페이지 주소를 복사했습니다.');
+    await navigator.clipboard.writeText(value);
+    find('.toast').textContent = t(confirmation);
     setTimeout(() => find('.toast').textContent = '',2200);
   } catch {
     const box = find('#linkbox');
-    find('input',box).value = url;
+    find('#link-title',box).textContent = t(title);
+    find('input',box).value = value;
     box.showModal();
     find('input',box).select();
   }
 }
+function copyPage(url) {
+  return copyText(url,'페이지 주소 복사','페이지 주소를 복사했습니다.');
+}
+all('#gift .coupon').forEach(button => {
+  button.onclick = () => copyText(find('code',button).textContent,'코드 복사','특전 코드를 복사했습니다.');
+});
 
 const home = find('.home');
 const summoning = find('.summoning');

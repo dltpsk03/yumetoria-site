@@ -91,5 +91,17 @@ const recordText = [
   ["선장들과 해협을 지나는 배의 호송료를 정한다","船長たちと海峡の護衛料を決める","Set the price of safe passage with the captains","与船长们商定海峡护航费"],
   ["추천 국가","おすすめの国","Your starting nation","推荐国家"],
   ["Victoria 3 1.15 버전 지원 · 추가 DLC 불필요","Victoria 3 1.15対応 · 追加DLC不要","Victoria 3 1.15 · No extra DLC required","支持《维多利亚3》1.15 版 · 无需额外 DLC"],
-  ["Steam에서 구독하기","Steamでサブスクライブ","Subscribe on Steam","在 Steam 上订阅"]
+  ["Steam에서 구독하기","Steamでサブスクライブ","Subscribe on Steam","在 Steam 上订阅"],
+  ["알파 0.3이 시작됐습니다","アルファ0.3がスタートしました","Alpha 0.3 is live","Alpha 0.3 测试现已开启"],
+  ["유메토리아를 플레이하고 의견을 보내 주신 모든 분께 감사드립니다. 성력 1336년 1월 1일, 새 게임에서 만나요!","ユメトリアをプレイし、ご意見をお寄せくださった皆さま、ありがとうございます。聖暦1336年1月1日、新しいゲームでお会いしましょう！","Thank you to everyone who played Yumetoria and shared feedback. See you in a new campaign on January 1, HE 1336!","感谢每一位游玩《梦托利亚》并提出建议的玩家。圣历1336年1月1日，我们在新战役中见！"],
+  ["사전 알파테스트에 함께해 주신 분들을 위해 성야 선물을 준비했습니다. 유메 아틀리에에서 특전 코드를 입력하고 사사키 유메의 산타걸 의상을 받아 가세요.","プレアルファテストにご参加くださった皆さまに、聖夜のプレゼントをご用意しました。ユメのアトリエで特典コードを入力して、佐々木ユメのサンタ衣装をお受け取りください。","We have a Christmas gift for our pre-alpha testers. Enter the bonus code in Yume’s Atelier to unlock Yume Sasaki’s Santa outfit.","我们为参加 Pre-Alpha 测试的玩家准备了一份圣诞礼物。在梦的工坊中输入特典码，即可领取佐佐木梦的圣诞装。"],
+  ["성야 특전","聖夜の特典","Holiday gift","圣诞特典"],
+  ["성야 특전 코드 보기","聖夜の特典コードを見る","Get the holiday code","查看圣诞特典码"],
+  ["사전 알파테스트 성야 특전","プレアルファ聖夜特典","Pre-alpha Christmas gift","Pre-Alpha 圣诞特典"],
+  ["사사키 유메의 크리스마스 산타걸 의상을 영구 해금하세요.","佐々木ユメのクリスマス衣装「サンタガール」を永久に解放できます。","Yume Sasaki’s Santa outfit is yours to keep.","永久解锁佐佐木梦的圣诞装。"],
+  ["새 캠페인에서도 해금 상태가 유지됩니다.","新しいキャンペーンでもそのまま使えます。","It stays unlocked in new campaigns.","开启新战役后仍可使用。"],
+  ["유메 아틀리에에서 ‘성야 특전’을 열고 코드를 입력한 뒤 ‘특전 해금’을 누르세요.","ユメのアトリエで「聖夜の特典」を開き、コードを入力して「特典解放」を押してください。","In Yume’s Atelier, open “Holiday Gift”, enter the code and select “Unlock Bonus”.","在梦的工坊打开「圣诞特典」，输入特典码后点击「解锁特典」。"],
+  ["절~대로 뒤에 [-SECRET]을 붙이지 마세요! (찡긋)","最後に [-SECRET] なんて絶対につけちゃダメですよ！（ウインク）","Whatever you do, don’t add [-SECRET] at the end! (Wink.)","千万别在末尾加上 [-SECRET] 哦！（眨眼）"],
+  ["코드 복사","コードをコピー","Copy code","复制特典码"],
+  ["특전 코드를 복사했습니다.","特典コードをコピーしました。","Bonus code copied.","已复制特典码。"]
 ];

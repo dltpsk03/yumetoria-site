@@ -116,7 +116,7 @@ const interfaceText = [
   ["모바일 배경화면","スマホ壁紙","Phone wallpapers","手机壁纸"],
   ["게임 화면","ゲーム画面","Screenshots","游戏截图"],
   ["유메토리아 설치 안내","ユメトリアの導入方法","Installing Yumetoria","梦托利亚安装指南"],
-  ["알파 0.1.2 · Victoria 3 본편 필요","アルファ 0.1.2 · Victoria 3 本編が必要です","Alpha 0.1.2 · Requires Victoria 3","Alpha 0.1.2 · 需要《维多利亚3》本体"],
+  ["알파 0.3 · Victoria 3 본편 필요","アルファ 0.3 · Victoria 3 本編が必要です","Alpha 0.3 · Requires Victoria 3","Alpha 0.3 · 需要《维多利亚3》本体"],
   ["Steam 창작마당에서 유메토리아를 [구독]하세요.","Steamワークショップでユメトリアを[サブスクライブ]します。","[Subscribe] to Yumetoria on the Steam Workshop.","在 Steam 创意工坊中[订阅]《梦托利亚》。"],
   ["Victoria 3 런처에서 새 플레이 세트를 만들고 [유메토리아만] 켜세요.","Victoria 3のランチャーでプレイセットを新規作成し、[ユメトリアだけ]を有効にします。","Create a new playset in the Victoria 3 launcher and enable [only Yumetoria].","在《维多利亚3》启动器中新建播放集，[只启用《梦托利亚》]。"],
   ["원하는 언어를 선택하고 새 게임을 시작하세요.","お好きな言語を選び、新しいゲームを始めましょう。","Choose your preferred language and start a new game.","选择喜欢的语言，开始新游戏。"],

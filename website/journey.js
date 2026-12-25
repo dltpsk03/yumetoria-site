@@ -17,7 +17,9 @@ function updateDetail(view) {
 }
 find('#copy').onclick = () => {
   const active = nav.find(link => link.hasAttribute('aria-current'));
-  copyPage(viewLink(active?.hash.slice(1)).href);
+  const gift = find('#gift').getBoundingClientRect();
+  const atGift = gift.top < innerHeight / 2 && gift.bottom > header.offsetHeight;
+  copyPage(viewLink(atGift ? 'gift' : active?.hash.slice(1)).href);
 };
 all('[data-copy-view]').forEach(b => {
   b.onclick = () => copyPage(viewLink(b.dataset.copyView).href);

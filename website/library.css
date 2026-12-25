@@ -17,7 +17,7 @@
 .dispatch{margin-top:42px;display:grid;grid-template-columns:1.27fr 1fr;gap:5%;align-items:stretch}
 .cover{min-height:310px;background:center/cover;box-shadow:0 12px 45px #03091c57;position:relative;transition:background-image .42s}
 .cover::before{content:"";position:absolute;inset:11px;border:1px solid #f9dc9f77}
-.posts{display:grid;grid-template-rows:repeat(3,1fr)}
+.posts{display:grid;grid-auto-rows:1fr}
 .posts button{position:relative;display:flex;flex-direction:column;align-items:start;gap:10px;justify-content:center;
  padding:clamp(21px,2vw,42px) 34px clamp(21px,2vw,42px) 0;border-top:1px solid #b6d2e044;text-align:left;transition:.25s}
 .posts button:last-child{border-bottom:1px solid #b6d2e044}
@@ -26,6 +26,81 @@
 .posts strong{font-size:clamp(20px,1.55vw,30px);letter-spacing:-.04em}
 .posts button svg{position:absolute;right:8px;top:44%;width:18px}
 .posts button:is(:hover,:focus-visible){color:#ffdc9e;padding-left:14px}
+.install-links{display:flex;align-items:center;gap:12px 30px;flex-wrap:wrap}
+.gift-jump{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#ffe3a6;font-weight:700}
+.gift-jump:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.bulletin .gift-jump{margin-left:auto}
+.bulletin .heading{flex-wrap:wrap;row-gap:4px}
+
+/* Decorative SD sprites. All gift information is localized HTML. */
+#gift{
+  scroll-margin-top:20px;margin-top:clamp(36px,4.4vw,80px);position:relative;isolation:isolate;
+  display:grid;grid-template-columns:22% minmax(0,1fr) 22%;align-items:center;
+  padding:clamp(28px,2.8vw,48px) 1%;text-align:center;color:#fffbeb;
+  background:radial-gradient(ellipse 55% 128% at 50% 35%,#165743,#0b382d 79%,#092e26);
+  border:1px solid #e6bd77;box-shadow:0 14px 40px #03111f4d;
+}
+#gift::after{content:"";position:absolute;inset:7px;border:1px solid #f3d59261;pointer-events:none}
+.gift-yume,.gift-ria{
+  grid-row:1/3;width:100%;align-self:center;position:relative;overflow:hidden;aspect-ratio:1;
+  filter:drop-shadow(0 7px 7px #011c2280)
+}
+.gift-yume{grid-column:1}
+.gift-ria{grid-column:3}
+#gift img{position:absolute;width:200%;height:200%;max-width:none;right:0}
+.gift-yume img{bottom:0}
+.gift-ria img{top:0}
+.gift-title,.gift-body{grid-column:2;text-wrap:balance}
+.gift-title{grid-row:1;align-self:end}
+.gift-title svg{color:#ffda89;width:32px;height:32px}
+#gift-title{color:#ffe597;letter-spacing:-.035em;font-size:clamp(24px,2.2vw,38px);margin:7px 0 12px;line-height:1.25}
+.gift-body{grid-row:2;align-self:start;font-size:clamp(15px,1.18vw,20px);line-height:1.55}
+.gift-body .coupon+p{font-size:.92em;color:#deeee5}
+.coupon{
+  display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap;
+  padding:13px 18px;margin:20px auto 16px;min-height:52px;
+  color:#8f2422;background:linear-gradient(110deg,#fff2cd,#fffdf2);border:1px solid #edc16d;
+  outline:1px dashed #bd853f;outline-offset:-5px;box-shadow:0 5px 17px #00191652
+}
+.coupon code{font:700 clamp(22px,2.1vw,36px)/1.25 Pretendard,Arial,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.toast{pointer-events:none}
+.coupon span{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;font-weight:700;font-size:15px;color:white;background:#972d2c}
+.coupon:hover span{background:#711d1c}
+.coupon:focus-visible{outline:3px solid #ffd37a;outline-offset:4px}
+.gift-hint{border:0;margin-top:10px}
+.gift-hint summary{
+  color:#ffdf9c;display:inline-flex;gap:8px;align-items:center;padding:8px 2px;min-height:44px;
+  line-height:1.55;letter-spacing:0;font-size:.92em
+}
+.gift-hint summary::after{position:static;flex:none}
+.gift-hint b{white-space:nowrap}
+.gift-hint[open] summary,.gift-hint summary:hover{color:white}
+.gift-hint .coupon{margin:6px auto}
+.gift-hint code{font-size:clamp(17px,1.6vw,28px)}
+@media(max-width:1060px){
+  #gift{grid-template-columns:18% minmax(0,1fr) 18%}
+  .coupon{column-gap:12px}
+}
+@media(max-width:860px){
+  #gift{grid-template-columns:25% minmax(0,1fr) 25%;padding:18px 3% 24px}
+  .gift-yume,.gift-ria{grid-row:1;max-width:110px;justify-self:center}
+  .gift-title{align-self:center}
+  .gift-title svg{width:24px;height:24px}
+  #gift-title{font-size:clamp(19px,4.5vw,25px);margin:4px 0 0}
+  .gift-body{grid-column:1/-1;margin:16px auto 0;padding-inline:2%;max-width:490px}
+}
+@media(max-width:640px){
+  .bulletin .heading{gap:4px 10px;justify-content:space-between}
+  .bulletin .heading span{display:none}
+  .bulletin .heading h2{font-size:clamp(22px,6.4vw,30px)}
+  .bulletin .gift-jump{font-size:14px;gap:5px}
+  .coupon{padding:16px 10px;width:100%;margin:16px auto}
+  .coupon code{font-size:clamp(19px,5.5vw,26px)}
+  .gift-hint code{font-size:clamp(14px,4.35vw,20px)}
+  .coupon span{font-size:14px;min-height:36px}
+  .gift-hint{margin:8px 0 0}
+  .gift-body{font-size:14px}
+}
 .gallery{background:#f8f7f2}
 .collections{display:flex;flex-wrap:wrap;margin-top:30px;gap:0 2.6vw;border-bottom:1px solid #bfbdaf}
 .collections button{padding:13px 0 15px;font-size:clamp(15px,1.15vw,21px);color:#475669;letter-spacing:-.025em}

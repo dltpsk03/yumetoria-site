@@ -47,6 +47,12 @@
       <path d="M13 13l10-4-4 10z"/>
     </symbol>
     <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C13.8 9.2 14.8 10.2 24 12 14.8 13.8 13.8 14.8 12 24 10.2 14.8 9.2 13.8 0 12 9.2 10.2 10.2 9.2 12 0"/></symbol>
+    <symbol id="present" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C2 8 5 1 8 3q2 1 4 5c10 0 7-7 4-5q-2 1-4 5Z"/>
+    </symbol>
+    <symbol id="duplicate" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 8h12v13H9zM5 16H3V3h12v2"/>
+    </symbol>
     <symbol id="steam" viewBox="0 0 32 32"><path d="M1 16.8a15 15 0 1 1 1 4.7l5.9 2.4a4.4 4.4 0 0 0 8.6-1.2l4.7-3.4a6.2 6.2 0 1 0-6.4-6.5l-3.4 4.9c-.9 0-1.8.4-2.6 1L1 16.1Z"/><path d="M8.7 21.4l2.3 1a2.1 2.1 0 1 0 1.6-3.9l-2.3-1a3.7 3.7 0 1 1-1.6 3.9" transform="translate(.4 1.4)"/><circle cx="21" cy="13" r="4.1" fill="none" stroke="currentColor"/><circle cx="21" cy="13" r="2.9"/></symbol>
     <symbol id="discord" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4.4 9.3 3l.6 1.3a18 18 0 0 1 4.2 0l.6-1.3L19 4.4c2.1 3.2 3.6 7.5 3.5 12.7a16 16 0 0 1-5.6 2.9l-1.2-1.9 1.9-.9-.5-.4a13.6 13.6 0 0 1-10.2 0l-.5.4 1.9.9L7.1 20a16 16 0 0 1-5.6-2.9C1.4 11.9 2.9 7.6 5 4.4ZM8.5 14.7a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Zm7 0a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Z"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m6 12 12-7M6 12l12 7"/><circle cx="6" cy="12" r="3.5"/><circle cx="18" cy="5" r="3.5"/><circle cx="18" cy="19" r="3.5"/></symbol>
@@ -305,8 +311,34 @@
     </section>
     <section id="news" class="bulletin" aria-labelledby="news-title">
       <div class="wrap">
-        <div class="heading"><h2 id="news-title">유메토리아 소식</h2><span>NEWS</span></div>
+        <div class="heading">
+          <h2 id="news-title">유메토리아 소식</h2><span>NEWS</span>
+          <a class="gift-jump" href="#gift"><svg aria-hidden="true"><use href="#present"/></svg>성야 특전</a>
+        </div>
         <div class="dispatch"><div class="cover" aria-hidden="true"></div><div class="posts"></div></div>
+        <article id="gift" aria-labelledby="gift-title">
+          <div class="gift-yume" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/gift-yume.png" alt=""></div>
+          <div class="gift-ria" aria-hidden="true"><img loading="lazy" decoding="async" src="./assets/gift-ria.png" alt=""></div>
+          <div class="gift-title">
+            <svg aria-hidden="true"><use href="#present"/></svg>
+            <h3 id="gift-title">사전 알파테스트 성야 특전</h3>
+          </div>
+          <div class="gift-body">
+            <p>사사키 유메의 크리스마스 산타걸 의상을 영구 해금하세요.<br>새 캠페인에서도 해금 상태가 유지됩니다.</p>
+            <button type="button" class="coupon">
+              <code translate="no">YUME-XMAS-ALPHA</code>
+              <span><svg aria-hidden="true"><use href="#duplicate"/></svg>코드 복사</span>
+            </button>
+            <p>유메 아틀리에에서 ‘성야 특전’을 열고 코드를 입력한 뒤 ‘특전 해금’을 누르세요.</p>
+            <details class="gift-hint">
+              <summary><span data-rich>절~대로 뒤에 <b translate="no">-SECRET</b>을 붙이지 마세요! (찡긋)</span></summary>
+              <button type="button" class="coupon">
+                <code translate="no">YUME-XMAS-ALPHA-SECRET</code>
+                <span><svg aria-hidden="true"><use href="#duplicate"/></svg>코드 복사</span>
+              </button>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
     <section id="gallery" class="paper gallery" aria-labelledby="gallery-title">
@@ -322,7 +354,7 @@
       <div class="wrap">
         <div class="install">
           <img src="./assets/thumbnail.webp" alt="" width="88" height="88" loading="lazy">
-          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.1.2 · Victoria 3 본편 필요</p>
+          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.3 · Victoria 3 본편 필요</p>
             <p>Victoria 3 1.15 버전 지원 · 추가 DLC 불필요</p>
           </div>
         </div>
@@ -331,7 +363,10 @@
           <li data-rich>Victoria 3 런처에서 새 플레이 세트를 만들고 <strong>유메토리아만</strong> 켜세요.</li>
           <li>원하는 언어를 선택하고 새 게임을 시작하세요.</li>
         </ol>
-        <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam에서 구독하기<svg class="out"><use href="#out"/></svg></a>
+        <div class="install-links">
+          <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam에서 구독하기<svg class="out"><use href="#out"/></svg></a>
+          <a class="gift-jump" href="#gift"><svg aria-hidden="true"><use href="#present"/></svg>성야 특전 코드 보기</a>
+        </div>
       </div>
     </section>
     <section class="faq paper" aria-labelledby="faq-title">
@@ -401,7 +436,7 @@
   </dialog>
   <dialog id="linkbox" aria-labelledby="link-title">
     <h2 id="link-title">페이지 주소 복사</h2>
-    <input aria-label="페이지 주소" readonly>
+    <input aria-labelledby="link-title" readonly>
     <form method="dialog"><button>닫기</button></form>
   </dialog>
   <div class="toast" role="status"></div>
