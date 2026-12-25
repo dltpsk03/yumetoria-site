@@ -4,7 +4,7 @@
 const language = (() => {
   const options = {ko:'한국어', ja:'日本語', en:'English', zh:'简体中文'};
   const codes = Object.keys(options);
-  const rows = new Map([...interfaceText, ...storyText, ...recordText].map(row => [row[0], row]));
+  const rows = new Map([...interfaceText, ...storyText, ...recordText, ...gameplayText].map(row => [row[0], row]));
   const key = 'yumetoria-language';
   const regions = {KR:'ko', KP:'ko', JP:'ja', CN:'zh', TW:'zh', HK:'zh', MO:'zh'};
   const zones = {Seoul:'ko', Pyongyang:'ko', Tokyo:'ja', Shanghai:'zh', Chongqing:'zh',

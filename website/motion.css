@@ -3,10 +3,10 @@
 .landscapes,.cast-art{overflow:hidden}
 .feature-image{aspect-ratio:16/9;position:relative}
 .feature-image img{position:absolute;inset:0;height:100%}
-:is(.landscapes,.feature-image) img{
+.landscapes img{
   opacity:0;transform-origin:68% 33%;transition:opacity .5s,scale .28s ease-out;
 }
-:is(.landscapes,.feature-image) img.current{opacity:1;scale:var(--zoom,1)}
+.landscapes img.current{opacity:1;scale:var(--zoom,1)}
 .landscapes img{transform-origin:66% 60%}
 
 .summoning{
@@ -38,7 +38,6 @@
 }
 
 .tracked{position:relative;height:calc(var(--screen) + 185svh)}
-#game.tracked{height:calc(var(--screen) + 128svh)}
 .tracked>.stage,.tracked>.game{
   position:sticky;top:var(--header);height:var(--screen);min-height:0;overflow:hidden;
 }
@@ -46,8 +45,7 @@
 .tracked>.game{display:grid;align-items:center;padding:3svh 0}
 .tracked .game .wrap{width:min(84%,166svh,1480px)}
 .tracked .intro{margin:1.8svh 0 4svh}
-.tracked .choices summary{padding-block:2.25svh}
-.tracked :is(.profile,.world-copy,.feature-image){
+.tracked :is(.profile,.world-copy){
   translate:0 var(--drift,0);transition:translate .28s ease-out;
 }
 .tracked>.world::after{border-color:#f9dcab66}

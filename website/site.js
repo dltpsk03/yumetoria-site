@@ -244,24 +244,68 @@ castButtons.forEach((b,i) => b.onclick = () => choosePerson(i));
 all('[data-direction]').forEach(b => b.onclick = () => choosePerson(person + Number(b.dataset.direction)));
 onSwipe(characters,d => choosePerson(person+d));
 
-const featureImages = all('.feature-image img');
-const choices = all('.choices details');
-let feature = 0;
+// Chapters group related mechanics. The media viewer keeps the capture order.
+const featureShots = Object.entries(captures).map(([id,[title]]) => ['play-'+id,title[0]]);
+const featureImage = find('.feature-image');
+const featureStill = find('img',featureImage);
+const strip = find('.shot-strip');
+const featureTitle = find('.feature-copy h3');
+const featureBody = find('.feature-copy p');
+const chapterButtons = playChapters.map((_,i) => {
+  const button = document.createElement('button');
+  button.onclick = () => goToScene(gameTrack,i);
+  find('.feature-tabs').append(button);
+  return button;
+});
+let feature = 0, shot = 0;
+function showShot(index, direction = 0) {
+  const keys = playChapters[feature][1];
+  shot = wrap(index,keys.length);
+  const id = keys[shot];
+  const [title,description] = captures[id];
+  const src = asset('play-'+id+'-preview');
+  featureStill.src = src;
+  featureStill.alt = featureTitle.textContent = t(title[0]);
+  featureBody.textContent = t(description[0]);
+  featureImage.setAttribute('aria-label',t('게임 화면 크게 보기')+' · '+featureStill.alt);
+  featureImage.style.setProperty('--shot','url("'+src+'")');
+  press([...strip.children],shot);
+  if (!direction || reduced.matches) return;
+  cascade([featureTitle,featureBody],direction);
+  featureStill.getAnimations().forEach(a => a.cancel());
+  featureStill.animate([{opacity:.25,translate:direction*4+'% 0'},{opacity:1,translate:'0 0'}],
+    {duration:460,easing:'cubic-bezier(.17,.76,.22,1)'});
+}
+function renderChapter(direction = 0) {
+  chapterButtons.forEach((b,i) => b.textContent = t(playChapters[i][0][0]));
+  press(chapterButtons,feature);
+  strip.replaceChildren(...playChapters[feature][1].map((id,i) => {
+    const button = document.createElement('button');
+    const img = new Image();
+    img.loading = 'lazy';
+    img.src = asset('play-'+id+'-preview');
+    button.title = img.alt = t(captures[id][0][0]);
+    button.append(img);
+    button.onclick = () => showShot(i,Math.sign(i-shot));
+    return button;
+  }));
+  showShot(shot,direction);
+}
 function setFeature(i) {
-  if (i === feature) return;
+  if (feature === i) return;
   const direction = Math.sign(i-feature);
   feature = i;
-  choices.forEach((choice,j) => choice.open = i === j);
-  revealScene(featureImages,i,direction);
-  cascade([find('p',choices[i])],direction);
+  shot = 0;
+  renderChapter(direction);
 }
-choices.forEach((detail,i) => {
-  find('summary',detail).onclick = e => {
-    e.preventDefault();
-    goToScene(gameTrack,i);
-  };
-});
-onSwipe(find('.feature-image'),d => goToScene(gameTrack,feature+d));
+function stepShot(d) { showShot(shot+d,d); }
+all('.shot-nav > button').forEach((b,i) => b.onclick = () => stepShot(i ? 1 : -1));
+onSwipe(featureImage,stepShot);
+featureImage.onclick = () => {
+  const key = 'play-'+playChapters[feature][1][shot];
+  openViewer(false,featureShots.findIndex(([id]) => id === key),featureShots);
+};
+renderChapter();
 
 // Each chapter reserves a short stretch of native scroll. The wheel, touch and
 // keyboard all use the same scroll position, including on a return trip.
@@ -269,7 +313,7 @@ const desktopMotion = matchMedia('(min-width:961px) and (min-height:650px) and (
 const phoneMotion = matchMedia('(min-width:360px) and (min-height:750px) and (max-aspect-ratio:6/5)');
 const worldTrack = {section:find('#world'), count:locations.length, render:setPlace};
 const castTrack = {section:characters, count:people.length, render:setPerson};
-const gameTrack = {section:find('#game'), count:choices.length, render:setFeature};
+const gameTrack = {section:find('#game'), count:playChapters.length, render:setFeature};
 const tracks = [worldTrack,castTrack,gameTrack];
 function alignTracks() {
   for (const track of tracks) {
@@ -390,6 +434,26 @@ const prologue = [
 ];
 const viewer = find('#viewer');
 const still = find('.still');
+const port = find('.frame-port');
+const zoomToggle = find('.zoom-toggle');
+function setZoom(zoomed, x = .5, y = .5) {
+  port.classList.toggle('zoomed',zoomed);
+  zoomToggle.textContent = t(zoomed ? '화면에 맞추기' : '원본 크기로 보기');
+  port.scrollLeft = zoomed ? x * still.clientWidth - port.clientWidth/2 : 0;
+  port.scrollTop = zoomed ? y * still.clientHeight - port.clientHeight/2 : 0;
+}
+zoomToggle.onclick = () => {
+  const zoomed = !port.classList.contains('zoomed');
+  if (still.naturalHeight > still.naturalWidth) setZoom(zoomed,0,0);
+  else setZoom(zoomed);
+};
+still.onclick = e => {
+  if (zoomToggle.hidden || !still.naturalWidth) return;
+  if (port.classList.contains('zoomed')) return setZoom(false);
+  const scale = Math.min(port.clientWidth/still.naturalWidth,port.clientHeight/still.naturalHeight);
+  setZoom(true,.5+(e.offsetX-port.clientWidth/2)/(scale*still.naturalWidth),
+    .5+(e.offsetY-port.clientHeight/2)/(scale*still.naturalHeight));
+};
 const playback = find('.playback');
 const save = find('.save');
 let slides = gallery, frame = 0, timer;
@@ -411,9 +475,18 @@ function play() {
 function showFrame(index) {
   frame = wrap(index,slides.length);
   const [key,text] = slides[frame];
+  const isShot = key.startsWith('play-');
+  viewer.classList.toggle('game-shot',isShot);
+  zoomToggle.hidden = !isShot;
+  if (isShot) {
+    zoomToggle.disabled = true;
+    still.onload = () => { zoomToggle.disabled = false; };
+  }
+  setZoom(false);
   still.src = asset(key);
   still.alt = t(gallery.find(([k]) => key === k)?.[1] || text);
   save.href = still.src;
+  save.setAttribute('aria-label',t(isShot ? '게임 화면 저장' : '일러스트 저장'));
   save.download = 'Yumetoria-' + key + '.webp';
   find('.caption').textContent = t(text);
   find('.count').textContent = (frame+1) + ' / ' + slides.length;
@@ -439,7 +512,7 @@ function paintCollection(items) {
   const img = new Image();
   img.alt = '';
   img.loading = 'lazy';
-  img.src = asset(key);
+  img.src = asset(key.startsWith('play-') ? key+'-preview' : key);
   const caption = document.createElement('span');
   caption.textContent = t(title);
   b.append(img,caption);
@@ -449,6 +522,7 @@ function paintCollection(items) {
 }
 paintCollection(gallery);
 language.onChange(() => {
+  renderChapter();
   writePlace();
   writePerson(person);
   menu.setAttribute('aria-label',t(header.classList.contains('open') ? '메뉴 닫기' : '메뉴 열기'));
@@ -461,7 +535,9 @@ language.onChange(() => {
 });
 all('[data-watch]').forEach(b => b.onclick = () => openViewer(true,0));
 all('[data-move]').forEach(b => b.onclick = () => showFrame(frame+Number(b.dataset.move)));
-onSwipe(viewer,d => showFrame(frame+d));
+onSwipe(viewer,d => {
+  if (!port.classList.contains('zoomed')) showFrame(frame+d);
+});
 playback.onclick = () => {
   if (timer) return pause();
   if (frame === slides.length-1) showFrame(0);
@@ -478,7 +554,15 @@ document.addEventListener('keydown',e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
   if (!d) return;
-  if (viewer.open) showFrame(frame+d);
+  if (viewer.open) {
+    if (port.classList.contains('zoomed')) port.scrollBy({left:d*port.clientWidth*.6});
+    else showFrame(frame+d);
+  }
+  else if (e.target.closest('.features')) stepShot(d);
+  else if (e.target.closest('.feature-tabs')) {
+    goToScene(gameTrack,feature+d);
+    chapterButtons[feature].focus({preventScroll:true});
+  }
   else if (e.target.closest('.cast-controls')) choosePerson(person+d);
   else if (e.target.closest('.places')) goToScene(worldTrack,place+d);
   else if (e.target.closest('.scenes')) setSky(sky+d);

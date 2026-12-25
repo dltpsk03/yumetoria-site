@@ -11,7 +11,7 @@
 .chapter{color:#f9dcab;font-family:Pretendard,sans-serif;font-size:clamp(17px,1.25vw,22px);letter-spacing:.13em;gap:13px}
 .chapter::after{content:"";height:1px;width:130px;background:linear-gradient(90deg,#edcb8c,transparent)}
 .world h2{font-size:clamp(42px,4.24vw,88px);line-height:1.25;margin:24px 0 28px;font-weight:400;letter-spacing:-.06em}
-.world p,.bio,.choices p,.faq p,.intro,.start li{
+.world p,.bio,.faq p,.intro,.start li{
   line-height:1.85;font-size:clamp(17px,1.23vw,24px);letter-spacing:-.015em
 }
 .world p{font-family:Pretendard,sans-serif;text-shadow:0 1px 4px #0008}
@@ -74,7 +74,7 @@
 .intro{margin:20px 0 44px;max-width:690px;color:#44526b}
 .features{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:6%}
 .feature-image{box-shadow:12px 12px 0 #b1def4;overflow:hidden}
-.feature-image img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.feature-image img{width:100%;object-fit:contain}
 summary{position:relative;cursor:pointer;padding:24px 30px 24px 0;list-style:none;font-size:clamp(20px,1.55vw,32px);font-weight:700;letter-spacing:-.04em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;font:400 1.1em/1 "Public Sans",sans-serif}
@@ -82,7 +82,7 @@ details{border-bottom:1px solid #bed1e2}
 details:first-child{border-top:1px solid #bed1e2}
 details[open] summary::after{content:"−"}
 details[open] summary,summary:hover,.faq a{color:var(--blue)}
-.choices p,.faq p{color:#47566b;font-size:clamp(16px,1.13vw,22px);padding-bottom:24px}
+.faq p{color:#47566b;font-size:clamp(16px,1.13vw,22px);padding-bottom:24px}
 .prints{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:38px}
 .prints button{position:relative;overflow:hidden;background:#111b35;grid-column:span 2;aspect-ratio:1.78}
 .prints button:first-child,.prints button:nth-child(2),.prints button:nth-last-child(-n+2){grid-column:span 3}

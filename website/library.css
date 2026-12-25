@@ -8,9 +8,6 @@
 }
 .feature-image span svg{width:1em}
 .play-note{color:#526374;margin-top:24px;font-size:14px;line-height:1.5}
-.game .choices summary{padding-block:19px}
-.tracked .game .choices summary{padding-block:1.8svh}
-.game .choices p{padding-bottom:18px}
 .bulletin,.gallery{padding:clamp(60px,7vw,130px) 0}
 .bulletin{color:white;background:linear-gradient(115deg,#0a192b 40%,#163a4b)}
 .bulletin .heading span{color:#e9c78b}
@@ -178,7 +175,6 @@
  #record .close{width:40px;height:40px;margin:10px 10px -50px 0}
 }
 @media(max-height:720px) and (min-width:961px){
-  .game .intro,.game .choices p{font-size:15px;line-height:1.55}
+  .game .intro{font-size:15px;line-height:1.55}
   .game .heading h2{font-size:34px}
-  .game .choices summary{font-size:20px}
 }

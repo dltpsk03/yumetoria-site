@@ -114,14 +114,9 @@ find('#profile-open').onclick=()=>{
   };
 };
 find('#art-open').onclick=()=>openViewer(false,person,profiles.map((row,i)=>[row[7],castButtons[i].getAttribute('aria-label')]));
-const featureShots=[
-  ['play-summon','아스텔리아 · 용사 소환'],['play-map','아스텔리아 · 남방 개척청'],
-  ['play-diet','슈베리엔 · 제국의회']
-];
-find('.feature-image').onclick=()=>openViewer(false,feature,featureShots);
 function collection(index) {
   if(index===0)return gallery;
-  if(index===3)return [...featureShots,['play-king','아스텔리아 · 정치와 왕실'],['play-desk','두 대륙이 놓인 책상']];
+  if(index===3)return featureShots;
   const [prefix,size]=index===1?['wall-','1920 × 1080']:['phone-','1080 × 1920'];
   return people.map(([id],i)=>[prefix+id,castButtons[i].getAttribute('aria-label')+' · '+size]);
 }
@@ -131,11 +126,12 @@ tabs.forEach((btn,i)=>btn.onclick=()=>{
   find('.prints').dataset.mode=i;
   paintCollection(collection(i));
 });
+find('.all-shots').onclick=()=>tabs[3].click();
 const articles=[
-  ['2026.12.25','업데이트','알파 0.3이 시작됐습니다','dawn',
+  ['2026.12.25','업데이트','알파 0.3이 시작됐습니다','play-arrival-preview',
     '유메토리아를 플레이하고 의견을 보내 주신 모든 분께 감사드립니다. 성력 1336년 1월 1일, 새 게임에서 만나요!',
     '사전 알파테스트에 함께해 주신 분들을 위해 성야 선물을 준비했습니다. 유메 아틀리에에서 특전 코드를 입력하고 사사키 유메의 산타걸 의상을 받아 가세요.','#gift','성야 특전 코드 보기'],
-  ['2026.12.24','개발 소식','두 대륙의 국경을 한눈에','play-desk',
+  ['2026.12.24','개발 소식','두 대륙의 국경을 한눈에','play-continents-preview',
     '성력 1336년 첫날의 지도를 웹에서 펼쳐 볼 수 있습니다. 124개국의 국경을 그린 뒤, 두 대륙에서 여덟 나라를 골라 첫 목표를 적었습니다.',
     '지도의 국기나 영토를 누르면 그 나라의 통치자와 사정을 확인할 수 있습니다. 세계 전체를 보려면 전 세계를 누르세요.','#atlas','지도 열기'],
   ['2026.12.18','업데이트','알파 0.1.2 · 마탑과 왕실','tower',

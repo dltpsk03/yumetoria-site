@@ -27,9 +27,11 @@
   <link rel="stylesheet" href="./library.css">
   <link rel="stylesheet" href="./i18n/language.css">
   <link rel="stylesheet" href="./journey.css">
+  <link rel="stylesheet" href="./gameplay.css">
   <script defer src="./i18n/interface.js"></script>
   <script defer src="./i18n/story.js"></script>
   <script defer src="./i18n/records.js"></script>
+  <script defer src="./i18n/gameplay.js"></script>
   <script defer src="./i18n/language.js"></script>
   <script defer src="./entrance.js"></script>
   <script defer src="./site.js"></script>
@@ -266,29 +268,28 @@
       <div class="wrap">
         <div class="heading"><h2 id="game-title">게임 소개</h2><span>GAMEPLAY</span></div>
         <p class="intro">유메토리아는 Victoria 3의 판타지 토탈 컨버전 모드입니다. 성력 1336년부터 100년 동안, 한 나라를 이끌며 마왕의 귀환에 대비하세요.</p>
+        <div class="feature-tabs" role="group" aria-labelledby="game-title"></div>
         <div class="features">
           <button class="feature-image" aria-label="게임 화면 크게 보기">
-            <img loading="lazy" class="current" src="./assets/play-summon.webp" alt="용사 소환 이벤트 화면">
-            <img loading="lazy" src="./assets/play-map.webp" alt="남방 개척청과 아스텔리아의 지도" aria-hidden="true">
-            <img loading="lazy" src="./assets/play-diet.webp" alt="그로스샤프트 제국의회 화면" aria-hidden="true">
+            <img loading="lazy" class="current" src="./assets/play-arrival-preview.webp" alt="">
             <span><svg><use href="#out"/></svg> 화면 확대</span>
           </button>
-          <div class="choices">
-            <details name="feature" open>
-              <summary>왕실 용사 아틀리에</summary>
-              <p>기억의 서에서 유메의 이야기를 읽고 수련과 휴식을 정하세요. 본편 2화 뒤 첫 10회 소환은 무료입니다. 그다음부터는 왕실의 국고에서 비용이 나갑니다.</p>
-            </details>
-            <details name="feature">
-              <summary>남방 개척청</summary>
-              <p>전쟁으로 황폐해진 남부를 되살리세요. 개척청에서 아직 풀지 못한 과제를 확인하고, 남쪽으로 길을 내며 정착지를 넓혀 갑니다.</p>
-            </details>
-            <details name="feature">
-              <summary>제후들의 한 표</summary>
-              <p>슈베리엔 대공국에서는 황제 선거와 제국의회 표결이 따로 열립니다. 황제를 지지한 제후도 새 법에는 반대할 수 있습니다. 법안마다 누구의 손을 잡을지 결정하세요.</p>
-            </details>
+          <div class="feature-copy">
+            <div class="shot-nav">
+              <button aria-label="이전 장면"><svg class="back"><use href="#next"/></svg></button>
+              <div class="shot-strip" role="group" aria-label="게임 화면"></div>
+              <button aria-label="다음 장면"><svg><use href="#next"/></svg></button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3></h3>
+              <p></p>
+            </div>
           </div>
         </div>
-        <p class="play-note">개발 중 촬영한 게임 화면으로, 현재 버전과 차이가 있을 수 있습니다.</p>
+        <div class="play-footer">
+          <p class="play-note">개발 중 촬영한 게임 화면으로, 현재 버전과 차이가 있을 수 있습니다.</p>
+          <a href="#gallery" class="all-shots">모든 게임 화면 보기 <svg><use href="#next"/></svg></a>
+        </div>
       </div>
       </div>
     </section>
@@ -423,7 +424,8 @@
     <div class="record-body"></div>
   </dialog>
   <dialog id="viewer" aria-label="일러스트 감상">
-    <img class="still" alt="">
+    <div class="frame-port"><img class="still" alt=""></div>
+    <button class="zoom-toggle" hidden></button>
     <button class="close" aria-label="닫기" autofocus><svg><use href="#close"/></svg></button>
     <p class="caption" aria-live="polite"></p>
     <div class="transport">
