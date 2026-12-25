@@ -33,8 +33,9 @@
   language.onChange(markSound);
 
   // Direct links and return visits within this tab go straight to the page.
-  if (location.hash || !gate.showModal) return;
-  try { if (sessionStorage.getItem('yumetoria-entered')) return; } catch {}
+  const revealPage = () => document.documentElement.classList.add('entered');
+  if (location.hash || !gate.showModal) return revealPage();
+  try { if (sessionStorage.getItem('yumetoria-entered')) return revealPage(); } catch {}
   const status = gate.querySelector('.loading-status span');
   function updateStatus() {
     status.textContent = t(meter.value === 100 ? '입장 준비 완료' : '불러오는 중');
@@ -54,6 +55,7 @@
     opening = true;
     if (withSound) startMusic();
     chosen = true;
+    revealPage();
     try { sessionStorage.setItem('yumetoria-entered','yes'); } catch {}
     if (!quiet.matches) {
       await gate.animate([{opacity:1},{opacity:0,transform:'scale(1.045)'}],

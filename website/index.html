@@ -10,6 +10,9 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="성력 1336년, 마왕이 깨어나기까지 앞으로 20년. Victoria 3 판타지 토탈 컨버전 모드">
   <meta property="og:image" content="./assets/dawn.webp">
+  <meta property="og:image:alt" content="맑은 아침, 항구도시의 다리를 함께 달리는 유메와 리아">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Yumetoria">
   <link rel="icon" href="./assets/thumbnail.webp">
   <link rel="preload" as="image" href="./assets/dawn.webp">
   <link rel="preload" as="image" href="./assets/runners.webp?v=2">
@@ -23,6 +26,7 @@
   <link rel="stylesheet" href="./atlas.css">
   <link rel="stylesheet" href="./library.css">
   <link rel="stylesheet" href="./i18n/language.css">
+  <link rel="stylesheet" href="./journey.css">
   <script defer src="./i18n/interface.js"></script>
   <script defer src="./i18n/story.js"></script>
   <script defer src="./i18n/records.js"></script>
@@ -32,9 +36,16 @@
   <script defer src="./borders.js"></script>
   <script defer src="./atlas.js"></script>
   <script defer src="./experience.js"></script>
+  <script defer src="./journey.js"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="compass" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="16" cy="16" r="12"/><path d="M16 0v7m0 18v7M0 16h7m18 0h7M9 23l4-10 10-4-4 10z"/>
+      </g>
+      <path d="M13 13l10-4-4 10z"/>
+    </symbol>
     <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C13.8 9.2 14.8 10.2 24 12 14.8 13.8 13.8 14.8 12 24 10.2 14.8 9.2 13.8 0 12 9.2 10.2 10.2 9.2 12 0"/></symbol>
     <symbol id="steam" viewBox="0 0 32 32"><path d="M1 16.8a15 15 0 1 1 1 4.7l5.9 2.4a4.4 4.4 0 0 0 8.6-1.2l4.7-3.4a6.2 6.2 0 1 0-6.4-6.5l-3.4 4.9c-.9 0-1.8.4-2.6 1L1 16.1Z"/><path d="M8.7 21.4l2.3 1a2.1 2.1 0 1 0 1.6-3.9l-2.3-1a3.7 3.7 0 1 1-1.6 3.9" transform="translate(.4 1.4)"/><circle cx="21" cy="13" r="4.1" fill="none" stroke="currentColor"/><circle cx="21" cy="13" r="2.9"/></symbol>
     <symbol id="discord" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4.4 9.3 3l.6 1.3a18 18 0 0 1 4.2 0l.6-1.3L19 4.4c2.1 3.2 3.6 7.5 3.5 12.7a16 16 0 0 1-5.6 2.9l-1.2-1.9 1.9-.9-.5-.4a13.6 13.6 0 0 1-10.2 0l-.5.4 1.9.9L7.1 20a16 16 0 0 1-5.6-2.9C1.4 11.9 2.9 7.6 5 4.4ZM8.5 14.7a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Zm7 0a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Z"/></symbol>
@@ -105,10 +116,12 @@
       <div class="hero-text">
         <h1><img src="./assets/pav_yumetoria_logo.png" width="880" height="300" alt="유메토리아"></h1>
         <p data-rich>마왕이 깨어나기까지, 앞으로 <strong>20년</strong></p>
+        <div class="hero-choice" aria-live="polite"></div>
         <div class="actions">
           <a class="steam ts-button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam 창작마당<svg class="out"><use href="#out"/></svg></a>
-          <button class="watch" data-watch><span><svg><use href="#play"/></svg></span>프롤로그</button>
+          <button class="watch" data-find-country aria-haspopup="dialog"><svg aria-hidden="true"><use href="#compass"/></svg>첫 나라 찾기</button>
         </div>
+        <div class="edition">Victoria 3 토탈 컨버전 모드</div>
       </div>
       <div class="scenes" role="group" aria-label="메인 일러스트">
         <button data-step="-1" aria-label="이전 일러스트"><svg class="back"><use href="#next"/></svg></button>
@@ -118,7 +131,7 @@
         <button data-step="1" aria-label="다음 일러스트"><svg><use href="#next"/></svg></button>
       </div>
       <a class="scroll" href="#history">SCROLL<svg><use href="#next"/></svg></a>
-      <p class="mod">유메토리아 <i></i> Victoria 3 토탈 컨버전 모드</p>
+      <button class="film" data-watch aria-haspopup="dialog"><span><svg aria-hidden="true"><use href="#play"/></svg></span>프롤로그 보기</button>
     </section>
 
     <section id="history" aria-label="서막">
@@ -164,7 +177,10 @@
           <h2></h2>
           <p class="bio"></p>
         </div>
-        <div class="cast-more"><button id="profile-open">인물 기록</button><button id="art-open">일러스트 감상</button></div>
+        <div class="cast-more">
+          <button id="profile-open">인물 기록</button><button id="art-open">일러스트 감상</button>
+          <button data-copy-view="characters" aria-label="인물 링크 복사" title="인물 링크 복사"><svg aria-hidden="true"><use href="#share"/></svg></button>
+        </div>
         <div class="cast-controls" role="group" aria-label="인물 선택">
           <button aria-label="이전 인물" data-direction="-1"><svg class="back"><use href="#next"/></svg></button>
           <button aria-label="사사키 유메" aria-pressed="true"><img src="./assets/yume.webp" alt="" loading="lazy"></button>
@@ -209,6 +225,10 @@
           </div>
         </div>
         <div class="countries" role="group" aria-label="추천 국가 선택"></div>
+        <div class="realm-actions">
+          <button data-find-country aria-haspopup="dialog"><svg aria-hidden="true"><use href="#compass"/></svg>첫 나라 찾기</button>
+          <button data-copy-view="atlas"><svg aria-hidden="true"><use href="#share"/></svg>국가 링크 복사</button>
+        </div>
       </div>
     </section>
 
@@ -302,14 +322,16 @@
       <div class="wrap">
         <div class="install">
           <img src="./assets/thumbnail.webp" alt="" width="88" height="88" loading="lazy">
-          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.1.2 · Victoria 3 본편 필요</p></div>
+          <div><h2 id="guide-title">유메토리아 설치 안내</h2><p>알파 0.1.2 · Victoria 3 본편 필요</p>
+            <p>Victoria 3 1.15 버전 지원 · 추가 DLC 불필요</p>
+          </div>
         </div>
         <ol>
           <li data-rich>Steam 창작마당에서 유메토리아를 <strong>구독</strong>하세요.</li>
           <li data-rich>Victoria 3 런처에서 새 플레이 세트를 만들고 <strong>유메토리아만</strong> 켜세요.</li>
           <li>원하는 언어를 선택하고 새 게임을 시작하세요.</li>
         </ol>
-        <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam 창작마당<svg class="out"><use href="#out"/></svg></a>
+        <a class="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858206009" target="_blank" rel="noopener"><svg><use href="#steam"/></svg>Steam에서 구독하기<svg class="out"><use href="#out"/></svg></a>
       </div>
     </section>
     <section class="faq paper" aria-labelledby="faq-title">
@@ -317,7 +339,10 @@
         <h2 id="faq-title">자주 묻는 질문</h2>
         <div>
           <details><summary>어떤 버전에서 플레이할 수 있나요?</summary><p>Victoria 3 1.15 버전용입니다. 개발 기준은 1.15.3이며 추가 DLC 없이 시작할 수 있습니다.</p></details>
-          <details><summary>처음이라면 어느 나라가 좋을까요?</summary><p>용사를 키우고 남부를 재건하고 싶다면 아스텔리아 왕국을, 제후들과 협상하며 제국을 다스리고 싶다면 슈베리엔 대공국을 추천합니다.</p></details>
+          <details><summary>처음이라면 어느 나라가 좋을까요?</summary>
+            <p>용사를 키우고 남부를 재건하고 싶다면 아스텔리아 왕국을, 제후들과 협상하며 제국을 다스리고 싶다면 슈베리엔 대공국을 추천합니다.</p>
+            <button data-find-country aria-haspopup="dialog"><svg aria-hidden="true"><use href="#compass"/></svg>첫 나라 찾기</button>
+          </details>
           <details><summary>오류를 발견했어요. 어디로 알려야 하나요?</summary><p data-rich><a href="https://discord.com/invite/v7UrUHBzZe" target="_blank" rel="noopener">공식 디스코드</a>에 플레이한 나라와 게임 속 날짜, 오류가 발생하기 직전에 한 일을 알려주세요.</p></details>
         </div>
       </div>
@@ -330,6 +355,34 @@
     <a href="https://jwiki.kr/wiki/index.php/유메토리아" target="_blank" rel="noopener">위키</a>
     <a href="#home" aria-label="맨 위로"><svg><use href="#next"/></svg></a>
   </footer>
+  <dialog id="finder" aria-labelledby="finder-heading">
+    <div class="voyage">
+      <div class="voyage-art" aria-hidden="true">
+        <img class="vista" alt="">
+        <div class="meridian"></div>
+        <img class="ruler" alt="" hidden>
+      </div>
+      <div class="voyage-bar">
+        <button class="voyage-back"><svg class="back" aria-hidden="true"><use href="#next"/></svg>이전 선택</button>
+        <button class="voyage-close" aria-label="닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="voyage-copy">
+        <div class="voyage-mark"><svg aria-hidden="true"><use href="#compass"/></svg><span></span></div>
+        <h2 id="finder-heading" tabindex="-1"></h2>
+        <div class="voyage-options"></div>
+        <div class="recommendation" hidden>
+          <p class="office"></p>
+          <h3>첫 목표</h3>
+          <p class="goal"></p>
+          <div class="voyage-actions">
+            <a href="#atlas"><svg aria-hidden="true"><use href="#compass"/></svg>지도에서 보기</a>
+            <a href="#guide">설치 안내<svg aria-hidden="true"><use href="#next"/></svg></a>
+          </div>
+          <button class="restart">다시 찾기</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="record" aria-labelledby="record-title">
     <button class="close" aria-label="기록 닫기"><svg><use href="#close"/></svg></button>
     <div class="record-body"></div>

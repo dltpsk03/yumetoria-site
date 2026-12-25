@@ -38,24 +38,33 @@ document.addEventListener('click',e => {
 header.addEventListener('focusout',e => {
   if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
 });
-find('#copy').onclick = async () => {
+async function copyPage(url) {
   try {
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(url);
     find('.toast').textContent = t('페이지 주소를 복사했습니다.');
     setTimeout(() => find('.toast').textContent = '',2200);
   } catch {
     const box = find('#linkbox');
-    find('input',box).value = location.href;
+    find('input',box).value = url;
     box.showModal();
     find('input',box).select();
   }
-};
+}
 
 const home = find('.home');
 const summoning = find('.summoning');
 const skies = all('.skies img');
 const sceneButtons = all('button[data-scene]');
 let sky = 0;
+const promises = [
+  '아스텔리아에서 용사를 키울까, 마왕령에서 왕좌를 지킬까?',
+  '유메의 수련을 정하고, 전쟁으로 끊긴 남부의 길을 다시 이으세요.',
+  '황위를 얻은 뒤에도, 법을 바꾸려면 제후들의 표가 필요합니다.'
+];
+function describeSky() {
+  find('.hero-choice').textContent = t(promises[sky]);
+}
+language.onChange(describeSky);
 function setSky(index) {
   sky = wrap(index, skies.length);
   home.dataset.scene = sky;
@@ -65,6 +74,13 @@ function setSky(index) {
     img.setAttribute('aria-hidden', i !== sky);
   });
   press(sceneButtons, sky);
+  describeSky();
+  if (!reduced.matches) {
+    const line = find('.hero-choice');
+    line.getAnimations().forEach(a => a.cancel());
+    line.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],
+      {duration:400,easing:'ease-out'});
+  }
 }
 sceneButtons.forEach((b, i) => b.onclick = () => setSky(i));
 all('[data-step]').forEach(b => b.onclick = () => setSky(sky + Number(b.dataset.step)));
@@ -213,7 +229,10 @@ function setPerson(i,direction=Math.sign(i-person)) {
   characters.dispatchEvent(new CustomEvent('castchange',{detail:i}));
   changeCast(previous,i,direction);
 }
-const choosePerson = i => goToScene(castTrack,i);
+function choosePerson(i) {
+  goToScene(castTrack,i);
+  updateDetail('characters');
+}
 castButtons.forEach((b,i) => b.onclick = () => choosePerson(i));
 all('[data-direction]').forEach(b => b.onclick = () => choosePerson(person + Number(b.dataset.direction)));
 onSwipe(characters,d => choosePerson(person+d));

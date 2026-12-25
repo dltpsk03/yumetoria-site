@@ -84,10 +84,14 @@ const atlas = (() => {
     zoom=Math.min(sea.clientWidth/area[2],sea.clientHeight/area[3]);
     draw();
   }
+  function choose(i) {
+    select(i);
+    updateDetail('atlas');
+  }
   realms.forEach(([tag,name],i)=>{
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',borders[tag]);
-    path.onclick=()=>select(i);
+    path.onclick=()=>choose(i);
     find('svg',map).append(path);
     paths.push(path);
     const pin=document.createElement('button'),flag=document.createElement('button');
@@ -102,11 +106,15 @@ const atlas = (() => {
     }
     label();
     language.onChange(label);
-    pin.onclick=flag.onclick=()=>select(i);
+    pin.onclick=flag.onclick=()=>choose(i);
     pins.append(pin);dots.push(pin);
     find('.countries').append(flag);flags.push(flag);
   });
-  regions.forEach(b=>b.onclick=()=>setRegion(b.dataset.region));
+  regions.forEach(b=>b.onclick=()=>{
+    const previous=selected;
+    setRegion(b.dataset.region);
+    if (selected !== previous) updateDetail('atlas');
+  });
   zoomers.forEach(b=>b.onclick=()=>{
     region='custom';zoom=limit(zoom*Math.pow(1.55,Number(b.dataset.zoom)),minZoom(),5);draw();
   });
@@ -139,5 +147,5 @@ const atlas = (() => {
   new ResizeObserver(fit).observe(sea);
   select(0,false);fit();
   language.onChange(()=>select(selected,false));
-  return {select};
+  return {select, get selected() { return selected; }};
 })();

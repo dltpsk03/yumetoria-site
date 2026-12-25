@@ -110,9 +110,7 @@ find('#profile-open').onclick=()=>{
     <button class="find-realm">${t('지도에서 국가 보기')} <svg><use href="#next"/></svg></button></article>`,'dossier');
   find('.find-realm',record).onclick=()=>{
     record.close();
-    atlas.select(realms.findIndex(row=>row[0]===tag));
-    location.hash='atlas';
-    find('#atlas').scrollIntoView();
+    visitNation(tag);
   };
 };
 find('#art-open').onclick=()=>openViewer(false,person,profiles.map((row,i)=>[row[7],castButtons[i].getAttribute('aria-label')]));
