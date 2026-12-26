@@ -92,16 +92,6 @@ const recordText = [
   ["12월 26일부터 Steam 창작마당에서 유메토리아를 구독하고 바로 플레이할 수 있습니다. Victoria 3 본편만 있으면 됩니다.","12月26日より、Steamワークショップでユメトリアをサブスクライブして、すぐに遊べるようになりました。必要なのは『Victoria 3』本編だけです。","As of December 26, you can subscribe to Yumetoria on the Steam Workshop and start playing right away. All you need is the Victoria 3 base game.","从12月26日起，在 Steam 创意工坊订阅《梦托利亚》即可开始游戏。只需拥有《维多利亚3》本体。"],
   ["성력 1336년 1월 1일, 아스텔리아 왕궁에 사사키 유메가 소환됩니다. 아스텔리아로 시작했다면 본편 1화를 마치고 왕실 용사 아틀리에에서 유메의 첫 수련 일정을 짜 보세요.","聖暦1336年1月1日、アステリア王宮に佐々木ユメが召喚されます。アステリアを選んだら、本編第1話を終えてから王立勇者アトリエでユメの最初の訓練予定を組んでみてください。","On January 1, HE 1336, Yume Sasaki is summoned to the royal palace of Astellia. If you start in Astellia, finish Chapter 1 and visit the Royal Hero’s Atelier to plan Yume’s first training schedule.","圣历1336年1月1日，佐佐木梦被召唤到阿斯忒莉亚王宫。如果选择阿斯忒莉亚，完成主线第1话后，就可以前往王室勇者工坊，为梦制定第一份训练计划。"],
   ["알파 때부터 함께해 주신 분들께 감사드립니다. 여러분이 처음으로 선택한 나라의 이야기를 들려주세요.","アルファ版から一緒に歩んでくださった皆さま、ありがとうございます。最初に選んだ国でどんな物語が生まれたか、ぜひ聞かせてください。","Thank you to everyone who joined us during the alpha. We’d love to hear how things went in the first nation you chose.","感谢从 Alpha 版起就陪伴我们的各位玩家。欢迎分享你在第一个国家的故事。"],
-  ["알파 0.3과 성야 특전","アルファ0.3と聖夜の特典","Alpha 0.3 and the holiday gift","Alpha 0.3 与圣诞特典"],
-  ["유메토리아를 플레이하고 의견을 보내 주신 모든 분께 감사드립니다. 성력 1336년 1월 1일, 새 게임에서 만나요!","ユメトリアをプレイし、ご意見をお寄せくださった皆さま、ありがとうございます。聖暦1336年1月1日、新しいゲームでお会いしましょう！","Thank you to everyone who played Yumetoria and shared feedback. See you in a new campaign on January 1, HE 1336!","感谢每一位游玩《梦托利亚》并提出建议的玩家。圣历1336年1月1日，我们在新战役中见！"],
-  ["사전 알파테스트에 함께해 주신 분들을 위해 성야 선물을 준비했습니다. 유메 아틀리에에서 특전 코드를 입력하고 사사키 유메의 산타걸 의상을 받아 가세요.","プレアルファテストにご参加くださった皆さまに、聖夜のプレゼントをご用意しました。ユメのアトリエで特典コードを入力して、佐々木ユメのサンタ衣装をお受け取りください。","We have a Christmas gift for our pre-alpha testers. Enter the bonus code in Yume’s Atelier to unlock Yume Sasaki’s Santa outfit.","我们为参加 Pre-Alpha 测试的玩家准备了一份圣诞礼物。在梦的工坊中输入特典码，即可领取佐佐木梦的圣诞装。"],
-  ["성야 특전","聖夜の特典","Holiday gift","圣诞特典"],
-  ["성야 특전 코드 보기","聖夜の特典コードを見る","Get the holiday code","查看圣诞特典码"],
-  ["사전 알파테스트 성야 특전","プレアルファ聖夜特典","Pre-alpha Christmas gift","Pre-Alpha 圣诞特典"],
-  ["사사키 유메의 크리스마스 산타걸 의상을 영구 해금하세요.","佐々木ユメのクリスマス衣装「サンタガール」を永久に解放できます。","Yume Sasaki’s Santa outfit is yours to keep.","永久解锁佐佐木梦的圣诞装。"],
-  ["새 캠페인에서도 해금 상태가 유지됩니다.","新しいキャンペーンでもそのまま使えます。","It stays unlocked in new campaigns.","开启新战役后仍可使用。"],
-  ["유메 아틀리에에서 ‘성야 특전’을 열고 코드를 입력한 뒤 ‘특전 해금’을 누르세요.","ユメのアトリエで「聖夜の特典」を開き、コードを入力して「特典解放」を押してください。","In Yume’s Atelier, open “Holiday Gift”, enter the code and select “Unlock Bonus”.","在梦的工坊打开「圣诞特典」，输入特典码后点击「解锁特典」。"],
-  ["절~대로 뒤에 [-SECRET]을 붙이지 마세요! (찡긋)","最後に [-SECRET] なんて絶対につけちゃダメですよ！（ウインク）","Whatever you do, don’t add [-SECRET] at the end! (Wink.)","千万别在末尾加上 [-SECRET] 哦！（眨眼）"],
-  ["코드 복사","コードをコピー","Copy code","复制特典码"],
-  ["특전 코드를 복사했습니다.","特典コードをコピーしました。","Bonus code copied.","已复制特典码。"]
+  ["알파 0.3 업데이트","アルファ0.3アップデート","Alpha 0.3 update","Alpha 0.3 更新"],
+  ["유메토리아를 플레이하고 의견을 보내 주신 모든 분께 감사드립니다. 성력 1336년 1월 1일, 새 게임에서 만나요!","ユメトリアをプレイし、ご意見をお寄せくださった皆さま、ありがとうございます。聖暦1336年1月1日、新しいゲームでお会いしましょう！","Thank you to everyone who played Yumetoria and shared feedback. See you in a new campaign on January 1, HE 1336!","感谢每一位游玩《梦托利亚》并提出建议的玩家。圣历1336年1月1日，我们在新战役中见！"]
 ];
