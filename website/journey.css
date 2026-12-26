@@ -16,6 +16,14 @@
 #welcome .loading-status{color:#183d5b}
 #welcome .route{margin-block:clamp(14px,3.6svh,40px)}
 #welcome .gate{max-width:min(516px,90vw)}
+.release-date{display:inline-flex;align-items:center;justify-content:center;gap:.65em;font-weight:700;line-height:1.4}
+.release-date time{font:700 .87em/1.3 "Public Sans",sans-serif;letter-spacing:.06em}
+.release-date b{font-weight:700}
+#welcome .release-date{margin-top:1.4svh;color:#173e5c;font-size:clamp(15px,2svh,20px);text-shadow:0 1px 4px white}
+#welcome .release-date::before,#welcome .release-date::after{
+  content:"";width:clamp(20px,7vw,54px);height:1px;background:linear-gradient(90deg,transparent,#96622d)
+}
+#welcome .release-date::after{transform:scaleX(-1)}
 /* Defer the story paintings and moving clouds until the gate opens. */
 @media (scripting:enabled){
   :root:not(.entered) :is(.past,.future,.era.after,.film span),
@@ -38,8 +46,11 @@
 .hero-text>p{margin:1.4% 0 .55em;font-size:clamp(21px,1.98vw,38px);text-wrap:balance}
 .hero-choice,.edition{color:#102b48;text-wrap:balance;letter-spacing:-.015em;text-shadow:0 1px 5px #fff,0 0 12px white}
 .hero-choice{font-size:clamp(15px,1.16vw,22px);font-weight:600;line-height:1.6;max-width:95%;margin:0 auto 5%}
-.edition{font:700 clamp(13px,.97vw,19px)/1.45 Pretendard,sans-serif;letter-spacing:.04em;margin-top:1.15em}
-.edition::before,.edition::after{content:"";display:inline-block;width:1.9em;height:1px;vertical-align:middle;margin:0 .8em;background:currentColor;opacity:.55}
+.edition{min-height:44px;margin-top:.38em;font-size:clamp(15px,1.09vw,20px)}
+.edition span{font-size:.87em}
+.edition time{border-left:1px solid;padding-left:.8em}
+.edition svg{width:1em;height:1em;margin-left:-.4em}
+.edition:hover b,.edition:focus-visible b{text-decoration:underline;text-underline-offset:4px}
 .home:is([data-scene="1"],[data-scene="2"]) :is(.hero-choice,.edition){color:#fff;text-shadow:0 2px 8px #010719}
 .actions .watch{background:linear-gradient(115deg,#ffe7b1,#fffaed);box-shadow:inset 0 0 0 1px #aa8b57}
 .actions .watch svg{width:1.65em;height:1.65em;transition:transform .55s}
@@ -158,8 +169,8 @@
   .hero-text>p{font-size:clamp(19px,4.5vw,27px);margin:.3em 0}
   .hero-choice,.edition{color:#f5faff;text-shadow:0 1px 6px #021431}
   .hero-choice{font-size:clamp(14px,3.55vw,18px);margin:0 auto 1.1em;max-width:92%;line-height:1.55}
-  .edition{color:#e0e9f5;font-size:clamp(12px,2.8vw,15px);margin-top:1em}
-  .edition::before,.edition::after{width:1.15em;margin:0 .5em}
+  .edition{color:#e0e9f5;font-size:clamp(14px,3.5vw,17px);margin-top:2px}
+  .edition b,.edition svg{color:var(--brass)}
   .scroll{display:none}
   .film,.scenes{bottom:max(12px,env(safe-area-inset-bottom))}
   .film{gap:9px;min-height:46px;font-size:15px;right:5vw}
@@ -210,7 +221,7 @@
   .hero-text h1{width:39svh}
   .hero-text>p{font-size:17px;line-height:1.2}
   .hero-choice{font-size:13px;margin-bottom:10px}
-  .edition{margin-top:8px}
+  .edition{margin-top:0}
   .voyage{padding-top:28svh}
   .voyage-copy{padding-block:10px 12px}
   .voyage-mark{font-size:14px}
@@ -223,6 +234,8 @@
   .restart{margin-top:0}
 }
 @media(max-width:375px){
+  #home .steam .out{display:none}
+  .edition{gap:.5em}
   .realm-actions button{gap:4px;font-size:12px}
   .cast-more button{font-size:12px}
   .voyage-actions a:first-child{padding:0 10px}
@@ -240,7 +253,10 @@
   .hero-text{margin:0 0 18px 2vw;width:46vw;transform:none}
   .hero-text>p{font-size:clamp(13px,3.5svh,18px);margin:0 auto .4em}
   .hero-choice{font-size:12px;margin-bottom:10px;line-height:1.4}
-  .edition{display:none}
+  .edition{font-size:12px;min-height:36px;margin-top:0}
+  #welcome .release-date{margin-top:0;font-size:13px}
+  #welcome .gate{padding-block:8px}
+  #welcome .route{margin-block:9px}
   #home .actions :is(.watch,.steam){font-size:12px;min-height:40px;padding-inline:10px;white-space:nowrap}
   #home .actions .out{display:none}
   .film,.scenes{bottom:5px}
@@ -257,6 +273,8 @@
   .restart{margin-top:0}
 }
 @media(min-aspect-ratio:6/5) and (max-width:700px){
+  .edition span{display:none}
+  .edition time{border:0;padding:0}
   #home .actions :is(.watch,.steam){padding-inline:6px;gap:5px}
   #home .actions{gap:6px}
   .hero-text{width:49vw;margin-left:1vw}

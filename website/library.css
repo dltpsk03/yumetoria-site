@@ -13,6 +13,7 @@
 .bulletin .heading span{color:#e9c78b}
 .dispatch{margin-top:42px;display:grid;grid-template-columns:1.27fr 1fr;gap:5%;align-items:stretch}
 .cover{min-height:310px;background:center/cover;box-shadow:0 12px 45px #03091c57;position:relative;transition:background-image .42s}
+.cover.launch{background-position:86% center}
 .cover::before{content:"";position:absolute;inset:11px;border:1px solid #f9dc9f77}
 .posts{display:grid;grid-auto-rows:1fr}
 .posts button{position:relative;display:flex;flex-direction:column;align-items:start;gap:10px;justify-content:center;
@@ -110,6 +111,7 @@
 #record .close{position:sticky;float:right;margin:14px 14px -62px 0;top:14px}
 #record .close:hover{background:#0d526a}
 .record-art{width:100%;aspect-ratio:2.8;object-fit:cover;object-position:60% 29%;mask-image:linear-gradient(#000 74%,transparent)}
+.launch .record-art{object-position:right top}
 #record article{padding:16px 7% 40px}
 .affiliation{display:flex;gap:16px;align-items:center;color:var(--brass);font-size:16px}
 .affiliation img{width:40px}
@@ -152,8 +154,9 @@
   .resources div{font-size:12px}
 }
 @media(max-width:960px){
-  .dispatch{grid-template-columns:auto;gap:28px}
-  .cover{min-height:0;aspect-ratio:2.4}
+  .dispatch{grid-template-columns:minmax(0,1fr);gap:28px}
+  .cover{width:100%;min-height:0;aspect-ratio:2.4}
+  .cover.launch{background-position:center 12%}
   .game .features{gap:28px}
   .start{background:linear-gradient(90deg,#05162bf5,#0b213ab0),url('./assets/dawn.webp') 70% 30%/cover}
 }
@@ -170,6 +173,7 @@
  .prints[data-mode="2"] span{font-size:12px}
  .feature-image span{font-size:12px;padding:6px 9px}
  .record-art{aspect-ratio:1.75}
+ .launch .record-art{aspect-ratio:1.5}
  #record article{padding-inline:6%}
  #record p,.affiliation{font-size:15px}
  #record .close{width:40px;height:40px;margin:10px 10px -50px 0}

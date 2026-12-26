@@ -127,8 +127,13 @@ tabs.forEach((btn,i)=>btn.onclick=()=>{
   paintCollection(collection(i));
 });
 find('.all-shots').onclick=()=>tabs[3].click();
+const betaLaunch=['2026.12.26','공지','유메토리아 베타를 출시했습니다','dawn',
+    '12월 26일부터 Steam 창작마당에서 유메토리아를 구독하고 바로 플레이할 수 있습니다. Victoria 3 본편만 있으면 됩니다.',
+    '성력 1336년 1월 1일, 아스텔리아 왕궁에 사사키 유메가 소환됩니다. 아스텔리아로 시작했다면 본편 1화를 마치고 왕실 용사 아틀리에에서 유메의 첫 수련 일정을 짜 보세요.',
+    '알파 때부터 함께해 주신 분들께 감사드립니다. 여러분이 처음으로 선택한 나라의 이야기를 들려주세요.','#guide','설치 안내'];
 const articles=[
-  ['2026.12.25','업데이트','알파 0.3이 시작됐습니다','play-arrival-preview',
+  betaLaunch,
+  ['2026.12.25','업데이트','알파 0.3과 성야 특전','play-arrival-preview',
     '유메토리아를 플레이하고 의견을 보내 주신 모든 분께 감사드립니다. 성력 1336년 1월 1일, 새 게임에서 만나요!',
     '사전 알파테스트에 함께해 주신 분들을 위해 성야 선물을 준비했습니다. 유메 아틀리에에서 특전 코드를 입력하고 사사키 유메의 산타걸 의상을 받아 가세요.','#gift','성야 특전 코드 보기'],
   ['2026.12.24','개발 소식','두 대륙의 국경을 한눈에','play-continents-preview',
@@ -144,7 +149,10 @@ const articles=[
     '이제 남방 개척청에서 길을 막는 조건을 확인하세요. 용사를 훈련하는 동안 왕국은 원정대가 떠날 길을 준비할 수 있습니다.','#game','플레이 화면 보기']
 ];
 const cover=find('.cover');
-function showCover(i){cover.style.backgroundImage='url("'+asset(articles[i][3])+'")'}
+function showCover(i){
+  cover.classList.toggle('launch',articles[i]===betaLaunch);
+  cover.style.backgroundImage='url("'+asset(articles[i][3])+'")';
+}
 const loadNews=new IntersectionObserver(entries=>{
   if(entries.some(e=>e.isIntersecting)){
     if (!cover.style.backgroundImage)showCover(0);
@@ -152,10 +160,12 @@ const loadNews=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'550px'});
 loadNews.observe(cover);
-articles.forEach(([date,kind,title,image,...content],i)=>{
+articles.forEach((article,i)=>{
+  const [date,kind,title,image,...content]=article;
   const row=document.createElement('button');
+  row.setAttribute('aria-haspopup','dialog');
   const label=()=>{
-    row.innerHTML=`<span>${t(kind)}　<time>${date}</time></span><strong>${t(title)}</strong><svg><use href="#next"/></svg>`;
+    row.innerHTML=`<span>${t(kind)}　<time datetime="${date.replaceAll('.','-')}">${date}</time></span><strong>${t(title)}</strong><svg><use href="#next"/></svg>`;
   };
   label();
   language.onChange(label);
@@ -165,9 +175,10 @@ articles.forEach(([date,kind,title,image,...content],i)=>{
       <article><div class="affiliation">${t(kind)}　${date}</div>
       <h2 id="record-title">${t(title)}</h2>
       ${content.slice(0,-2).map(p=>'<p>'+t(p)+'</p>').join('')}
-      <a class="find-realm" href="${content.at(-2)}">${t(content.at(-1))} <svg><use href="#next"/></svg></a></article>`,'article');
+      <a class="find-realm" href="${content.at(-2)}">${t(content.at(-1))} <svg><use href="#next"/></svg></a></article>`,article===betaLaunch?'article launch':'article');
     find('a',record).onclick=()=>record.close();
   };
+  if(article===betaLaunch) find('.edition').onclick=row.onclick;
   find('.posts').append(row);
 });
 
